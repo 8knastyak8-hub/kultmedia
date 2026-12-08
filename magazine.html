@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Журнал — «Культ»</title>
+<meta name="description" content="Номера литературного журнала «Культ» и где их купить.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Viaoda+Libre&family=Vujahday+Script&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
+</head>
+<body class="inner">
+<nav class="menu" id="menu" aria-label="Основная навигация">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-list">Меню</button>
+  <ul id="menu-list">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="about.html">О нас</a></li>
+    <li><a href="apply.html">Подать заявку</a></li>
+    <li><a href="authors.html">Авторам</a></li>
+    <li><a href="read.html">Читать</a></li>
+    <li><a href="magazine.html" aria-current="page">Журнал</a></li>
+    <li><a href="cabinet.html">Личный кабинет</a></li>
+  </ul>
+</nav>
+
+<main>
+<h1 class="sr">Журнал</h1>
+
+<section id="issues">
+  <div class="wrap wide">
+    <div class="ihead" data-ann="ihead">
+      <h2 class="h">Номера</h2>
+      <p class="inote">Сейчас мы работаем над первым выпуском. Присылайте свои тексты, чтобы мы опубликовали их в журнале.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <button class="cover" id="cover-btn" type="button" aria-haspopup="dialog" aria-label="Выпуск 1. Оформить заказ">
+      <img src="img/cover.jpg" width="832" height="1248" alt="Обложка первого выпуска журнала «Культ»">
+    </button>
+  </div>
+</section>
+
+<dialog class="sub-dlg ord" id="order-dlg" aria-labelledby="order-title">
+  <div class="dlg-in">
+    <button class="dlg-close" type="button" data-close aria-label="Закрыть">×</button>
+    <h2 class="dlg-title" id="order-title">Оформление заказа</h2>
+    <p class="dlg-text" id="order-sub" style="margin-top:10px">Выпуск 1</p>
+    <form class="ordf" id="order" novalidate>
+      <label class="fld"><span>Имя</span><input type="text" name="name" autocomplete="name" required></label>
+      <div class="row">
+        <label class="fld"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="fld"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label class="fld"><span>Адрес доставки</span><input type="text" name="addr" autocomplete="street-address" required></label>
+      <label class="fld"><span>Комментарий к заказу</span><textarea name="comment" rows="2"></textarea></label>
+      <div class="dlg-actions"><button class="btn" type="submit">Оформить заказ</button></div>
+      <p class="note2">Заказ без регистрации. Уже есть аккаунт? <a href="cabinet.html#login">Войти</a></p>
+    </form>
+    <div id="order-ok" hidden>
+      <p class="dlg-text">Спасибо! Мы свяжемся с вами, чтобы подтвердить доставку и оплату.</p>
+      <div class="dlg-actions"><button class="btn" type="button" data-close>Закрыть</button></div>
+    </div>
+  </div>
+</dialog>
+</main>
+
+<div class="stroke" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path pathLength="1" d="M60 20 C 160 10, 220 30, 300 20 S 440 12, 540 22"/></svg></div>
+
+<footer>Учебная публикация магистратуры «Управление в креативных индустриях», 2026.</footer>
+<script src="js/site.js"></script>
+<script src="js/dialog.js"></script>
+<script src="js/magazine.js"></script>
+</body>
+</html>

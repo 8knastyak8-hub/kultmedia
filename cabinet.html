@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Личный кабинет — «Культ»</title>
+<meta name="description" content="Заявки, подписки и покупки в личном кабинете журнала «Культ».">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Viaoda+Libre&family=Vujahday+Script&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
+</head>
+<body class="inner">
+<nav class="menu" id="menu" aria-label="Основная навигация">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-list">Меню</button>
+  <ul id="menu-list">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="about.html">О нас</a></li>
+    <li><a href="apply.html">Подать заявку</a></li>
+    <li><a href="authors.html">Авторам</a></li>
+    <li><a href="read.html">Читать</a></li>
+    <li><a href="magazine.html">Журнал</a></li>
+    <li><a href="cabinet.html" aria-current="page">Личный кабинет</a></li>
+  </ul>
+</nav>
+
+<main>
+<h1 class="sr">Личный кабинет</h1>
+
+<section id="cabinet">
+  <div class="wrap wide">
+    <div class="cabx">
+      <aside class="cab-side locked" id="cab-side" aria-label="Разделы кабинета">
+        <nav>
+          <a href="#requests" data-p="requests">Мои заявки</a>
+          <a href="#subscriptions" data-p="subscriptions">Подписки</a>
+          <a href="#purchases" data-p="purchases">Покупки</a>
+        </nav>
+        <button class="cab-out" id="logout" type="button" hidden>Выйти</button>
+      </aside>
+      <div class="cab-main">
+        <div class="auth" id="auth">
+          <p class="auth-lead">Зарегистрируйтесь или войдите, чтобы видеть свои заявки, подписки и покупки.</p>
+          <div class="tabs" role="tablist" aria-label="Вход и регистрация">
+            <button type="button" role="tab" id="tab-reg" aria-selected="true">Регистрация</button>
+            <button type="button" role="tab" id="tab-login" aria-selected="false">Вход</button>
+          </div>
+          <form id="auth-form" novalidate>
+            <label class="fld" data-only="reg"><span>Имя</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="fld"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+            <label class="fld"><span>Пароль</span><input type="password" name="pw" minlength="8" autocomplete="new-password" required></label>
+            <div class="regchk" data-only="reg"><label><input type="checkbox" required><span>Согласен на обработку персональных данных</span></label></div>
+            <button class="btn" type="submit" id="auth-submit">Зарегистрироваться</button>
+          </form>
+        </div>
+        <div id="panels" hidden>
+          <div class="panel" id="p-requests">
+            <h2 class="h cab-h">Мои заявки</h2>
+            <div class="empty"><span class="st">Пока пусто</span><p>Здесь появятся ваши заявки, их статусы и правки редактора, которые нужно согласовать.</p><a class="go" href="apply.html">Подать заявку</a></div>
+          </div>
+          <div class="panel" id="p-subscriptions" hidden>
+            <h2 class="h cab-h">Подписки</h2>
+            <div class="empty"><span class="st">Подписки нет</span><p>После оформления здесь будут видны дата продления и история платежей.</p><a class="go" href="read.html">Перейти к чтению</a></div>
+          </div>
+          <div class="panel" id="p-purchases" hidden>
+            <h2 class="h cab-h">Покупки</h2>
+            <div class="empty"><span class="st">Пока пусто</span><p>Здесь появятся купленные номера журнала.</p><a class="go" href="magazine.html">Перейти к журналу</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="stroke" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path pathLength="1" d="M60 20 C 160 10, 220 30, 300 20 S 440 12, 540 22"/></svg></div>
+
+<footer>Учебная публикация магистратуры «Управление в креативных индустриях», 2026.</footer>
+<script src="js/site.js"></script>
+<script src="js/cabinet.js"></script>
+</body>
+</html>
