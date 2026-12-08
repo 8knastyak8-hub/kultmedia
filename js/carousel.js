@@ -1,0 +1,35 @@
+/* горизонтальные карусели: появление, кнопки, перетаскивание */
+(function(){
+  var d=document,js=d.documentElement.classList.contains('js');
+  [].forEach.call(d.querySelectorAll('.hs'),function(hs){
+    var tr=hs.querySelector('.hs-track');if(!tr)return;
+    [].forEach.call(tr.children,function(k,i){k.style.setProperty('--i',i)});
+    if(js&&'IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){hs.classList.add('in');io.disconnect()}})},{threshold:.15,rootMargin:'0px 0px -4% 0px'});
+      io.observe(hs);
+    }else hs.classList.add('in');
+    [].forEach.call(hs.querySelectorAll('.hs-btn'),function(b){
+      b.addEventListener('click',function(){tr.scrollBy({left:(+b.getAttribute('data-dir'))*Math.max(240,tr.clientWidth*.8),behavior:'smooth'})});
+    });
+    tr.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){tr.scrollBy({left:300,behavior:'smooth'});e.preventDefault()}
+      if(e.key==='ArrowLeft'){tr.scrollBy({left:-300,behavior:'smooth'});e.preventDefault()}
+    });
+    var down=false,sx=0,sl=0,moved=0;
+    tr.addEventListener('pointerdown',function(e){
+      if(e.pointerType!=='mouse'||e.button!==0)return;
+      down=true;moved=0;sx=e.clientX;sl=tr.scrollLeft;
+    });
+    window.addEventListener('pointermove',function(e){
+      if(!down)return;
+      var dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));
+      if(moved>5)tr.classList.add('drag');
+      tr.scrollLeft=sl-dx;
+    });
+    window.addEventListener('pointerup',function(){
+      if(!down)return;down=false;
+      setTimeout(function(){tr.classList.remove('drag')},0);
+    });
+    tr.addEventListener('click',function(e){if(moved>5){e.preventDefault();e.stopPropagation();moved=0}},true);
+  });
+})();
