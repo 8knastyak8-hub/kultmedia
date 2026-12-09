@@ -481,34 +481,46 @@ dialog.ord{width:min(560px,calc(100vw - 32px))}
   .buy-line{margin-top:20px}
   .buy-line .btn{width:100%;max-width:320px}
 }
-/* о нас: выравнивание соцсетей в один ряд */
-.socials{
-  display:flex;
-  flex-wrap:wrap;
-  gap:16px 20px; /* отступы между кнопками */
-  justify-content:center;
-  margin-top:56px;
-}
-.socials .soc{
-  display:flex;
-  justify-content:center;
-}
-.socials .soc .btn{
-  width:160px; /* делаем все кнопки одинаковой ширины */
-  margin:0;
-  box-sizing:border-box;
-}
-/* общая подпись под кнопками */
-.fn2-bottom{
-  max-width:600px;
-  margin:24px auto 0;
-  text-align:center;
-  font-size:15px;
-  line-height:1.4;
+/* о нас: идеально ровный блок соцсетей */
+.socials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 равные колонки */
+  gap: 20px;
+  max-width: 600px; /* ограничиваем общую ширину блока */
+  margin: 56px auto 0; /* центрируем весь блок */
 }
 
-/* На мобильных делаем кнопки в колонку на всю ширину */
-@media (max-width:600px){
-  .socials{flex-direction:column;align-items:center}
-  .socials .soc .btn{width:100%; max-width:300px;}
+.socials .soc {
+  display: flex;
+}
+
+.socials .soc .btn {
+  width: 100%; /* кнопка растягивается ровно по ширине колонки */
+  margin: 0;
+  padding: 12px 10px; /* немного уменьшаем боковые отступы */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* подпись про Meta */
+.fn2-bottom {
+  max-width: 600px;
+  margin: 20px auto 0;
+  text-align: center;
+  font-size: 14px; /* делаем шрифт аккуратным */
+  line-height: 1.4;
+  color: var(--ph); /* делаем чуть бледнее, чтобы не отвлекала */
+}
+
+/* На мобильных (до 600px) выстраиваем в колонку */
+@media (max-width: 600px) {
+  .socials {
+    grid-template-columns: 1fr; /* 1 колонка */
+    max-width: 300px;
+  }
+  .socials .soc .btn {
+    padding: 14px 10px; /* на телефоне делаем кнопки повыше */
+  }
 }
