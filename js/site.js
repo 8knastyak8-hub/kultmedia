@@ -24,7 +24,7 @@
   var js=h.classList.contains('js');
   var items=[].slice.call(d.querySelectorAll('[data-ann]')).map(function(t,i){
     var type=t.getAttribute('data-ann');
-    return {t:t,type:type,i:i,host:(type==='underline')?t.closest('p'):t,on:!js,svg:null};
+return {t:t,type:type,i:i,host:(type==='underline'||type==='circle')?t.closest('p'):t,on:!js,svg:null};
   });
   if(!items.length)return;
 
