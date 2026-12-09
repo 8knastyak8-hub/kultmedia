@@ -592,3 +592,9 @@ strong.bold, b.bold {
   font-weight: 400 !important; /* На случай, если остался старый класс */
   line-height: inherit;
 }
+/* Убираем линию между первым и вторым источником */
+p.art-source + p.art-source {
+  border-top: none !important;
+  margin-top: 4px !important;
+  padding-top: 0 !important;
+}
