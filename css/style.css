@@ -584,3 +584,6 @@ dialog.ord{width:min(560px,calc(100vw - 32px))}
     text-align: left !important; /* на телефонах текст читать удобнее слева */
   }
 }
+strong.bold, b.bold {
+  font-weight: 700 !important; /* 700 — это стандартная жирность */
+}
