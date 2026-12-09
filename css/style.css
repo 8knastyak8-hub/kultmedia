@@ -587,3 +587,8 @@ dialog.ord{width:min(560px,calc(100vw - 32px))}
 strong.bold, b.bold {
   font-weight: 700 !important; /* 700 — это стандартная жирность */
 }
+/* Подчеркивания в тексте статьи */
+.art-body [data-ann="underline"] {
+  font-weight: 400 !important; /* На случай, если остался старый класс */
+  line-height: inherit;
+}
