@@ -472,3 +472,10 @@ dialog.ord{width:min(560px,calc(100vw - 32px))}
   .cab-out{margin:6px 0 10px}
   .empty{padding:24px 20px}
 }
+/* журнал: кнопка «Купить» под заголовком «Номера» */
+.buy-line{text-align:center;margin-top:24px}
+.buy-line .btn{font-size:clamp(18px,3vw,22px);padding:12px 36px;min-height:48px}
+@media (max-width:600px){
+  .buy-line{margin-top:18px}
+  .buy-line .btn{width:100%;max-width:320px}
+}
