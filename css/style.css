@@ -481,46 +481,45 @@ dialog.ord{width:min(560px,calc(100vw - 32px))}
   .buy-line{margin-top:20px}
   .buy-line .btn{width:100%;max-width:320px}
 }
-/* о нас: идеально ровный блок соцсетей */
+/* === ПРИНУДИТЕЛЬНОЕ ВЫРАВНИВАНИЕ СОЦСЕТЕЙ === */
 .socials {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 равные колонки */
-  gap: 20px;
-  max-width: 600px; /* ограничиваем общую ширину блока */
-  margin: 56px auto 0; /* центрируем весь блок */
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 20px !important;
+  max-width: 640px !important;
+  margin: 56px auto 0 !important;
+  align-items: end !important;
 }
 
 .socials .soc {
-  display: flex;
+  display: flex !important;
+  width: 100% !important;
 }
 
 .socials .soc .btn {
-  width: 100%; /* кнопка растягивается ровно по ширине колонки */
-  margin: 0;
-  padding: 12px 10px; /* немного уменьшаем боковые отступы */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 14px 10px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
 }
 
-/* подпись про Meta */
 .fn2-bottom {
-  max-width: 600px;
-  margin: 20px auto 0;
-  text-align: center;
-  font-size: 14px; /* делаем шрифт аккуратным */
-  line-height: 1.4;
-  color: var(--ph); /* делаем чуть бледнее, чтобы не отвлекала */
+  display: block !important;
+  max-width: 640px !important;
+  margin: 20px auto 0 !important;
+  text-align: center !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: var(--ph) !important;
+  font-family: var(--body) !important;
 }
 
-/* На мобильных (до 600px) выстраиваем в колонку */
 @media (max-width: 600px) {
   .socials {
-    grid-template-columns: 1fr; /* 1 колонка */
-    max-width: 300px;
-  }
-  .socials .soc .btn {
-    padding: 14px 10px; /* на телефоне делаем кнопки повыше */
+    grid-template-columns: 1fr !important;
+    max-width: 300px !important;
   }
 }
