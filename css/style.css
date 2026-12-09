@@ -536,11 +536,11 @@ dialog.ord{width:min(560px,calc(100vw - 32px))}
 }
 
 .art-body {
-  padding-left: 0 !important; /* убираем старый сдвиг вправо */
+  padding-left: 0 !important;
 }
 
 .art-fig {
-  margin: 36px auto; /* центрируем картинку */
+  margin: 36px auto;
   text-align: center;
 }
 
@@ -548,7 +548,7 @@ dialog.ord{width:min(560px,calc(100vw - 32px))}
   display: block;
   max-width: 100%;
   height: auto;
-  margin: 0 auto; /* картинка строго по центру */
+  margin: 0 auto;
 }
 
 .art-fig figcaption {
@@ -559,7 +559,7 @@ dialog.ord{width:min(560px,calc(100vw - 32px))}
   text-align: center;
 }
 
-/* Источник в конце статьи */
+/* Источники в конце статьи */
 .art-source {
   margin-top: 56px;
   padding-top: 24px;
@@ -578,23 +578,16 @@ dialog.ord{width:min(560px,calc(100vw - 32px))}
   text-decoration: underline;
 }
 
-/* На мобильных убираем лишние отступы */
-@media (max-width: 600px) {
-  .art-body p, .art-list li {
-    text-align: left !important; /* на телефонах текст читать удобнее слева */
-  }
-}
-strong.bold, b.bold {
-  font-weight: 700 !important; /* 700 — это стандартная жирность */
-}
-/* Подчеркивания в тексте статьи */
-.art-body [data-ann="underline"] {
-  font-weight: 400 !important; /* На случай, если остался старый класс */
-  line-height: inherit;
-}
-/* Убираем линию между первым и вторым источником */
+/* Убираем двойную линию между источниками */
 p.art-source + p.art-source {
   border-top: none !important;
   margin-top: 4px !important;
   padding-top: 0 !important;
+}
+
+/* Мобильная версия статьи */
+@media (max-width: 600px) {
+  .art-body p, .art-list li {
+    text-align: left !important;
+  }
 }
