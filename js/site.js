@@ -24,7 +24,7 @@
   var js=h.classList.contains('js');
   var items=[].slice.call(d.querySelectorAll('[data-ann]')).map(function(t,i){
     var type=t.getAttribute('data-ann');
-    return {t:t,type:type,i:i,host:(type==='underline'||type==='circle')?t.closest('p'):t,on:!js,svg:null};
+       return {t:t,type:type,i:i,host:(type==='underline'||type==='circle')?t.closest('p'):t,on:!js,svg:null,isCircle:(type==='circle')};
   });
   if(!items.length)return;
 
@@ -324,3 +324,14 @@
   document.addEventListener('click',function(e){if(!m.contains(e.target))set(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 })();
+/* Отключаем овал и лишние отступы в тексте на странице заявки */
+body.inner [data-ann="circle"] {
+  display: inline !important;
+  margin: 0 !important;
+}
+
+/* Прячем SVG-овал, если скрипт уже успел его нарисовать */
+[data-ann="circle"] .ann-svg,
+[data-ann="circle"] > svg {
+  display: none !important;
+}
