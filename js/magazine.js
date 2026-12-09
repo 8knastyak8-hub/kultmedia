@@ -3,14 +3,11 @@
   var d=document,K=window.kultDialog,dlg=d.getElementById('order-dlg');
   if(!K||!dlg)return;
 
-  var cover=d.getElementById('cover-btn');
-  var buy=d.getElementById('buy-btn');
+    var buy=d.getElementById('buy-btn');
 
-  /* подключаем оба «открывателя» к одному диалогу */
-  var api=K(dlg,cover||buy); // регистрирует data-close и backdrop, возвращает {open,close}
-  if(cover)cover.addEventListener('click',api.open);
+  /* подключаем только кнопку «Купить» к диалогу */
+  var api=K(dlg,buy); // регистрирует data-close и backdrop
   if(buy)buy.addEventListener('click',api.open);
-
   var form=d.getElementById('order'),ok=d.getElementById('order-ok'),
       title=d.getElementById('order-title'),sub=d.getElementById('order-sub');
 
