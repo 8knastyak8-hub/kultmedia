@@ -481,8 +481,30 @@ dialog.ord{width:min(560px,calc(100vw - 32px))}
   .buy-line{margin-top:20px}
   .buy-line .btn{width:100%;max-width:320px}
 }
-/* о нас: ровные соцкнопки, без «прыгающего» отступа */
-.socials{align-items:flex-start}
-.socials .soc{justify-content:flex-start}
-.socials .soc .btn{margin:0}
-.socials .soc .fn2{margin:12px 0 0}
+/* о нас: ровные соцкнопки */
+.socials{
+  display:flex;
+  flex-wrap:wrap;
+  gap:24px 32px;
+  justify-content:center;
+  align-items:flex-start;
+  margin-top:56px;
+}
+.socials .soc{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  text-align:center;
+}
+.socials .soc .btn{
+  margin:0;
+  white-space:nowrap; /* запрещает тексту внутри кнопки переноситься */
+}
+.socials .soc .fn2{
+  margin:12px auto 0;
+  max-width:260px; /* ограничиваем ширину подписи, чтобы она не растягивала блок */
+  text-align:center;
+  font-size:14px;
+  line-height:1.4;
+}
