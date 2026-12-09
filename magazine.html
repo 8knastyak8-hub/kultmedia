@@ -32,6 +32,26 @@
   <div class="wrap wide">
     <div class="ihead" data-ann="ihead">
       <h2 class="h">Номера</h2>
+       <p class="buy-line"><button class="btn" type="button" id="buy-btn">Купить</button></p>
+      <dialog class="sub-dlg" id="order-dlg" aria-labelledby="order-title">
+  <div class="dlg-in">
+    <button class="dlg-close" type="button" data-close aria-label="Закрыть">×</button>
+    <h2 class="dlg-title" id="order-title">Оформление заказа</h2>
+    <p class="dlg-text" id="order-sub">Оставьте контакты — мы свяжемся и подтвердим заказ.</p>
+    <form class="ordf" id="order" novalidate>
+      <label class="fld"><span>Имя</span><input type="text" name="name" autocomplete="name" required></label>
+      <label class="fld"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="fld"><span>Телефон</span><input type="tel" name="tel" autocomplete="tel"></label>
+      <div class="dlg-actions">
+        <button class="btn" type="submit">Оформить</button>
+      </div>
+    </form>
+    <div id="order-ok" hidden>
+      <p class="dlg-text">Спасибо! Заказ принят.</p>
+      <div class="dlg-actions"><button class="btn" type="button" data-close>Закрыть</button></div>
+    </div>
+  </div>
+</dialog>
       <p class="inote">Сейчас мы работаем над первым выпуском. Присылайте свои тексты, чтобы мы опубликовали их в журнале.</p>
     </div>
   </div>
