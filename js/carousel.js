@@ -21,19 +21,26 @@
     var cnt=hs.querySelector('.hs-count');
     function updCount(){
       if(!cnt)return;
-      var cards = tr.querySelectorAll('a.acard, article.acard');
-      var total = cards.length; 
+      
+      var allCards = tr.querySelectorAll('.acard');
+      // Если мы на мобильном (где включена закольцовка), делим количество пополам
+      var total = isMobile ? Math.ceil(allCards.length / 2) : allCards.length; 
       var idx = 1;
       
-      if (total > 0 && tr.scrollWidth > tr.clientWidth) {
+      if (allCards.length > 0 && tr.scrollWidth > tr.clientWidth) {
         var scrollLeft = tr.scrollLeft;
-        for (var i = 0; i < total; i++) {
-          if (cards[i].offsetLeft - tr.offsetLeft <= scrollLeft + 50) {
+        for (var i = 0; i < allCards.length; i++) {
+          if (allCards[i].offsetLeft - tr.offsetLeft <= scrollLeft + 50) {
             idx = i + 1;
           }
         }
       }
-      if (idx > total) idx = total;
+      
+      // Если мы докрутили до клонов, возвращаем счетчик к началу
+      if (isMobile && idx > total) {
+        idx = idx - total;
+      }
+      
       cnt.textContent = idx + ' / ' + total;
     }
 
