@@ -751,3 +751,115 @@ img:not([src]) {
     gap: 20px;
   }
 }
+/* === НОВЫЙ ФУТЕР === */
+.site-footer {
+  margin-top: var(--gap);
+  padding: 48px 0 56px;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+/* Копирайт сверху по центру */
+.footer-copy-top {
+  text-align: center;
+  font-size: 15px;
+  opacity: 0.7;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 48px;
+}
+
+/* Две колонки: ссылки и соцсети */
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+/* Левая колонка (политики) */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 400px;
+}
+
+.footer-links a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+  line-height: 1.4;
+  font-size: 18px;
+}
+
+.footer-links a:hover {
+  border-bottom-color: var(--ink);
+}
+
+/* Правая колонка (соцсети + сноска) */
+.footer-socials-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* Выравниваем по правому краю */
+  max-width: 300px;
+}
+
+.footer-socials {
+  display: flex;
+  flex-direction: column; /* Соцсети в столбик */
+  gap: 16px;
+  align-items: flex-end; /* Текст по правому краю */
+}
+
+.footer-socials a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.footer-socials a:hover {
+  border-bottom-color: var(--ink);
+}
+
+/* Сноска про Meta под соцсетями */
+.footer-note {
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--ph);
+  line-height: 1.5;
+  text-align: right; /* Тоже по правому краю */
+}
+
+/* Мобильная версия */
+@media (max-width: 760px) {
+  .site-footer {
+    padding: 40px 0;
+  }
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-links {
+    align-items: center;
+    max-width: 100%;
+  }
+  .footer-socials-wrap {
+    align-items: center;
+    max-width: 100%;
+    margin-top: 16px;
+  }
+  .footer-socials {
+    align-items: center;
+  }
+  .footer-note {
+    text-align: center;
+  }
+}
