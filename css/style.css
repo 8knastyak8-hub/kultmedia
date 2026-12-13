@@ -760,14 +760,6 @@ img:not([src]) {
   border-top: 1px solid var(--line);
 }
 
-/* Копирайт сверху по центру */
-.footer-copy-top {
-  text-align: center;
-  font-size: 16px;
-  opacity: 0.8;
-  padding-bottom: 32px;
-  margin-bottom: 48px;
-}
 
 /* Контейнер для двух колонок */
 .footer-content {
