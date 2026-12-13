@@ -610,3 +610,11 @@ html, body {
 img, svg {
   color-scheme: light !important;
 }
+/* Плавное появление картинок */
+img {
+  background-color: #f0f0f0; /* серый фон, пока картинка грузится */
+  transition: opacity 0.3s ease;
+}
+img:not([src]) {
+  opacity: 0;
+}
