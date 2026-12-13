@@ -751,7 +751,29 @@ img:not([src]) {
     gap: 20px;
   }
 }
-/* === НОВЫЙ ФУТЕР === */
+/* === СЧЕТЧИК КАРУСЕЛИ === */
+.hs-btns {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 16px !important;
+  margin-top: 24px !important;
+  margin-bottom: 48px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.hs-count {
+  font-family: var(--body);
+  font-size: 18px;
+  color: var(--ink);
+  font-weight: 500;
+  min-width: 40px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* === ФУТЕР (ДЕСКТОП) === */
 .site-footer {
   margin-top: var(--gap);
   padding: 48px 0 56px;
@@ -760,8 +782,6 @@ img:not([src]) {
   border-top: 1px solid var(--line);
 }
 
-
-/* Контейнер для двух колонок */
 .footer-content {
   display: flex !important;
   flex-wrap: wrap;
@@ -770,7 +790,6 @@ img:not([src]) {
   gap: 40px;
 }
 
-/* Левая колонка (политики) */
 .f-links {
   display: flex !important;
   flex-direction: column !important;
@@ -792,7 +811,6 @@ img:not([src]) {
   border-bottom-color: var(--ink);
 }
 
-/* Правая колонка (соцсети + сноска) */
 .f-socials-wrap {
   display: flex;
   flex-direction: column;
@@ -802,7 +820,7 @@ img:not([src]) {
 
 .f-socials {
   display: flex !important;
-  flex-direction: column !important; /* Соцсети в столбик */
+  flex-direction: column !important;
   gap: 16px;
   align-items: flex-end;
 }
@@ -822,7 +840,6 @@ img:not([src]) {
   border-bottom-color: var(--ink);
 }
 
-/* Сноска про Meta */
 .f-note {
   margin-top: 24px;
   font-size: 13px;
@@ -831,43 +848,9 @@ img:not([src]) {
   text-align: right;
 }
 
-/* Мобильная версия */
+/* === МОБИЛЬНАЯ ВЕРСИЯ (ФУТЕР И КАРУСЕЛЬ) === */
 @media (max-width: 760px) {
-  .site-footer {
-    padding: 40px 0;
-  }
-  .footer-content {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .f-links {
-    align-items: center;
-    max-width: 100%;
-  }
-  .f-links a {
-    text-align: center;
-  }
-  .f-socials-wrap {
-    align-items: center;
-    max-width: 100%;
-    margin-top: 16px;
-  }
-  .f-socials {
-    align-items: center;
-  }
-  .f-note {
-    text-align: center;
-  }
-}
-/* Уменьшаем отступ перед футером на мобильных */
-@media (max-width: 600px) {
-  .site-footer {
-    margin-top: 48px !important; /* Вместо 96px делаем 48px */
-  }
-}
-/* === ЖЕСТКИЙ КОМПАКТНЫЙ ФУТЕР ДЛЯ МОБИЛЬНЫХ === */
-@media (max-width: 760px) {
+  /* Компактный футер */
   .site-footer {
     margin-top: 24px !important; 
     padding: 24px 0 !important;
@@ -875,14 +858,12 @@ img:not([src]) {
   
   .footer-content {
     flex-direction: column !important;
-    gap: 16px !important; /* Уменьшаем разрыв между блоками */
+    gap: 16px !important;
     align-items: center !important;
   }
 
   .f-links {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 4px !important; /* Прижимаем ссылки друг к другу */
+    gap: 4px !important;
     align-items: center !important;
   }
 
@@ -890,14 +871,13 @@ img:not([src]) {
     font-size: 15px !important;
     line-height: 1.4 !important;
     padding: 4px 0 !important;
-    /* Отключаем стандартную обводку и черную полосу фокуса */
+    text-align: center;
     outline: none !important;
     -webkit-tap-highlight-color: transparent !important;
-    border-bottom: none !important; /* На всякий случай убираем границы */
+    border-bottom: none !important;
   }
 
   .f-socials {
-    display: flex !important;
     flex-direction: row !important; 
     gap: 16px !important;
     justify-content: center !important;
@@ -919,32 +899,26 @@ img:not([src]) {
     max-width: 95% !important;
     text-align: center !important;
   }
+
+  /* Исправление карусели */
+  .hs-track {
+    padding: 4px 24px 20px !important;
+    gap: 16px !important;
+  }
+
+  .hs-track > .acard, 
+  .hs-track > a.acard,
+  .hs-track > article.acard {
+    width: calc(100vw - 64px) !important;
+    max-width: 400px !important;
+    margin: 0 !important;
+    padding: 24px 20px !important; /* Padding только для карточек карусели */
+  }
 }
+
 /* Убираем обводку при кликах на сенсорных экранах */
 a:focus:not(:focus-visible), 
 button:focus:not(:focus-visible) {
   outline: none !important;
   box-shadow: none !important;
-}
-/* === Исправление карусели на мобильных === */
-@media (max-width: 760px) {
-  /* Настраиваем контейнер карусели */
-  .hs-track {
-    padding: 4px 24px 20px !important; /* Отступы по бокам, чтобы карточка не прилипала к краю */
-    gap: 16px !important; /* Расстояние между карточками */
-  }
-
-  /* Настраиваем саму карточку */
-  .hs-track > .acard, 
-  .hs-track > a.acard,
-  .hs-track > article.acard {
-    width: calc(100vw - 64px) !important; /* Ширина карточки: экран минус отступы по бокам */
-    max-width: 400px !important; /* Ограничение, чтобы на планшетах не была гигантской */
-    margin: 0 !important;
-  }
-
-  /* Убираем возможные внутренние отступы, которые режут текст */
-  .acard {
-    padding: 24px 20px !important;
-  }
 }
