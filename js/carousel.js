@@ -11,11 +11,21 @@
     var cnt=hs.querySelector('.hs-count');
     function updCount(){
       if(!cnt)return;
-      var total=tr.children.length;
-      var cw=tr.children[0]?tr.children[0].offsetWidth+20:1;
-      var idx=Math.round(tr.scrollLeft/cw)+1;
-      if(idx>total)idx=total;
-      cnt.textContent=idx+' / '+total;
+      // Считаем только карточки с классом .acard
+      var cards = tr.querySelectorAll('.acard');
+      var total = cards.length; 
+      var idx = 1;
+      
+      if (cards.length > 0 && tr.scrollWidth > tr.clientWidth) {
+        // Вычисляем, какая карточка сейчас в начале видимой области
+        var scrollLeft = tr.scrollLeft;
+        for (var i = 0; i < total; i++) {
+          if (cards[i].offsetLeft - tr.offsetLeft <= scrollLeft + 50) {
+            idx = i + 1;
+          }
+        }
+      }
+      cnt.textContent = idx + ' / ' + total;
     }
     tr.addEventListener('scroll',updCount);
     updCount();
