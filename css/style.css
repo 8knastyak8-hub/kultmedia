@@ -866,41 +866,59 @@ img:not([src]) {
     margin-top: 48px !important; /* Вместо 96px делаем 48px */
   }
 }
-/* Компактный футер для мобильных */
+/* === ЖЕСТКИЙ КОМПАКТНЫЙ ФУТЕР ДЛЯ МОБИЛЬНЫХ === */
 @media (max-width: 760px) {
+  /* Убираем эффект серой полосы при нажатии на ссылки */
+  .site-footer a,
+  .site-footer a:hover,
+  .site-footer a:focus {
+    -webkit-tap-highlight-color: transparent !important;
+    outline: none !important;
+  }
+
   .site-footer {
-    padding: 24px 0 !important; /* Уменьшаем отступы футера */
+    margin-top: 40px !important; /* Убираем огромную пустоту сверху */
+    padding: 24px 0 !important;
   }
   
   .footer-content {
-    gap: 16px !important; /* Расстояние между блоками */
+    flex-direction: column !important;
+    gap: 20px !important;
+    align-items: center !important;
   }
 
   .f-links {
-    gap: 8px !important; /* Сближаем ссылки на политики */
+    gap: 8px !important; /* Сближаем ссылки */
+    align-items: center !important;
   }
 
   .f-links a {
-    font-size: 15px !important; /* Уменьшаем шрифт ссылок */
-    line-height: 1.3 !important;
+    font-size: 15px !important; /* Уменьшаем шрифт */
+    line-height: 1.2 !important;
+    padding: 4px 0 !important; /* Убираем лишнюю высоту ссылок */
   }
 
   .f-socials {
-    gap: 8px !important; /* Сближаем соцсети */
+    flex-direction: row !important; /* ДЕЛАЕМ СОЦСЕТИ В СТРОКУ, а не в столбик */
+    gap: 20px !important;
+    justify-content: center !important;
+    align-items: center !important;
   }
 
   .f-socials a {
-    font-size: 15px !important; /* Уменьшаем соцсети */
+    font-size: 15px !important;
   }
 
   .f-socials-wrap {
-    margin-top: 0 !important; /* Убираем лишний воздух */
+    margin-top: 10px !important;
+    align-items: center !important;
   }
 
   .f-note {
-    margin-top: 12px !important; /* Прижимаем сноску к соцсетям */
-    font-size: 11px !important; /* Делаем сноску совсем мелкой */
-    line-height: 1.4 !important;
-    max-width: 260px !important;
+    margin-top: 12px !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    max-width: 90% !important;
+    text-align: center !important;
   }
 }
