@@ -926,3 +926,25 @@ button:focus:not(:focus-visible) {
   outline: none !important;
   box-shadow: none !important;
 }
+/* === Исправление карусели на мобильных === */
+@media (max-width: 760px) {
+  /* Настраиваем контейнер карусели */
+  .hs-track {
+    padding: 4px 24px 20px !important; /* Отступы по бокам, чтобы карточка не прилипала к краю */
+    gap: 16px !important; /* Расстояние между карточками */
+  }
+
+  /* Настраиваем саму карточку */
+  .hs-track > .acard, 
+  .hs-track > a.acard,
+  .hs-track > article.acard {
+    width: calc(100vw - 64px) !important; /* Ширина карточки: экран минус отступы по бокам */
+    max-width: 400px !important; /* Ограничение, чтобы на планшетах не была гигантской */
+    margin: 0 !important;
+  }
+
+  /* Убираем возможные внутренние отступы, которые режут текст */
+  .acard {
+    padding: 24px 20px !important;
+  }
+}
