@@ -900,35 +900,31 @@ img:not([src]) {
     text-align: center !important;
   }
 
-/* === Исправление карусели на мобильных === */
+/* === Мобильная карусель: резиновая и аккуратная === */
 @media (max-width: 760px) {
-  /* Центрируем карусель и добавляем отступы по бокам */
   .hs-track {
-    padding: 4px 32px 20px 32px !important; /* Добавили по 32px слева и справа */
+    padding: 4px 24px 20px !important; /* Нормальные отступы по бокам */
     gap: 16px !important;
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x mandatory; 
   }
 
-  /* Делаем карточку уже */
   .hs-track > .acard, 
   .hs-track > a.acard,
   .hs-track > article.acard {
-    width: 75vw !important; /* Карточка занимает 75% ширины экрана (было 82%) */
-    max-width: 300px !important; /* Ограничиваем максимальную ширину */
+    width: 280px !important; /* Фиксированная ширина карточки (удобная для телефона) */
+    min-width: 280px !important;
     margin: 0 !important;
-    scroll-snap-align: center;
+    scroll-snap-align: center; 
   }
 
-  /* Убираем лишние внутренние отступы */
   .acard {
-    padding: 20px 16px !important; /* Уменьшили отступы внутри карточки */
+    padding: 20px 18px !important;
     min-height: 200px !important;
-    gap: 12px !important;
+    gap: 10px !important;
   }
 
-  /* Настраиваем шрифты */
   .acard h3 {
-    font-size: 20px !important; /* Еще немного уменьшили заголовок */
+    font-size: 22px !important;
     line-height: 1.2 !important;
   }
   
