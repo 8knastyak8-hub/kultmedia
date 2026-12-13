@@ -868,68 +868,61 @@ img:not([src]) {
 }
 /* === ЖЕСТКИЙ КОМПАКТНЫЙ ФУТЕР ДЛЯ МОБИЛЬНЫХ === */
 @media (max-width: 760px) {
-  /* Убираем эффект серой полосы при нажатии на ссылки */
-  .site-footer a,
-  .site-footer a:hover,
-  .site-footer a:focus {
-    -webkit-tap-highlight-color: transparent !important;
-    outline: none !important;
-  }
-
   .site-footer {
-    margin-top: 40px !important; /* Убираем огромную пустоту сверху */
+    margin-top: 24px !important; 
     padding: 24px 0 !important;
   }
   
   .footer-content {
     flex-direction: column !important;
-    gap: 20px !important;
+    gap: 16px !important; /* Уменьшаем разрыв между блоками */
     align-items: center !important;
   }
 
   .f-links {
-    gap: 8px !important; /* Сближаем ссылки */
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important; /* Прижимаем ссылки друг к другу */
     align-items: center !important;
   }
 
   .f-links a {
-    font-size: 15px !important; /* Уменьшаем шрифт */
-    line-height: 1.2 !important;
-    padding: 4px 0 !important; /* Убираем лишнюю высоту ссылок */
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    padding: 4px 0 !important;
+    /* Отключаем стандартную обводку и черную полосу фокуса */
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    border-bottom: none !important; /* На всякий случай убираем границы */
   }
 
   .f-socials {
-    flex-direction: row !important; /* ДЕЛАЕМ СОЦСЕТИ В СТРОКУ, а не в столбик */
-    gap: 20px !important;
+    display: flex !important;
+    flex-direction: row !important; 
+    gap: 16px !important;
     justify-content: center !important;
     align-items: center !important;
+    margin-top: 8px !important;
   }
 
   .f-socials a {
     font-size: 15px !important;
-  }
-
-  .f-socials-wrap {
-    margin-top: 10px !important;
-    align-items: center !important;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    border-bottom: none !important;
   }
 
   .f-note {
-    margin-top: 12px !important;
+    margin-top: 16px !important;
     font-size: 11px !important;
-    line-height: 1.3 !important;
-    max-width: 90% !important;
+    line-height: 1.4 !important;
+    max-width: 95% !important;
     text-align: center !important;
   }
 }
-/* Убираем серую полосу при тапе на ссылки и кнопки на мобильных */
-* {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Оставляем видимую обводку только для клавиатуры (для доступности) */
-a:focus-visible,
-button:focus-visible {
-  outline: 1px dashed var(--ink) !important;
-  outline-offset: 4px;
+/* Убираем обводку при кликах на сенсорных экранах */
+a:focus:not(:focus-visible), 
+button:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
 }
