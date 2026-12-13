@@ -11,13 +11,12 @@
     var cnt=hs.querySelector('.hs-count');
     function updCount(){
       if(!cnt)return;
-      // Считаем только карточки с классом .acard
-      var cards = tr.querySelectorAll('.acard');
+      // Ищем только теги <a> и <article> с классом acard, игнорируя всё остальное
+      var cards = tr.querySelectorAll('a.acard, article.acard');
       var total = cards.length; 
       var idx = 1;
       
-      if (cards.length > 0 && tr.scrollWidth > tr.clientWidth) {
-        // Вычисляем, какая карточка сейчас в начале видимой области
+      if (total > 0 && tr.scrollWidth > tr.clientWidth) {
         var scrollLeft = tr.scrollLeft;
         for (var i = 0; i < total; i++) {
           if (cards[i].offsetLeft - tr.offsetLeft <= scrollLeft + 50) {
