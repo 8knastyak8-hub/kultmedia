@@ -618,3 +618,17 @@ img {
 img:not([src]) {
   opacity: 0;
 }
+/* Счётчик карусели */
+.hs-btns {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hs-count {
+  font-family: var(--body);
+  font-size: 17px;
+  color: var(--ph);
+  letter-spacing: 0.05em;
+  min-width: 40px;
+  text-align: center;
+}
