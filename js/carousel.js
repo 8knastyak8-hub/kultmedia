@@ -8,8 +8,23 @@
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){hs.classList.add('in');io.disconnect()}})},{threshold:.15,rootMargin:'0px 0px -4% 0px'});
       io.observe(hs);
     }else hs.classList.add('in');
+    var cnt=hs.querySelector('.hs-count');
+    function updCount(){
+      if(!cnt)return;
+      var total=tr.children.length;
+      var cw=tr.children[0]?tr.children[0].offsetWidth+20:1;
+      var idx=Math.round(tr.scrollLeft/cw)+1;
+      if(idx>total)idx=total;
+      cnt.textContent=idx+' / '+total;
+    }
+    tr.addEventListener('scroll',updCount);
+    updCount();
+
     [].forEach.call(hs.querySelectorAll('.hs-btn'),function(b){
-      b.addEventListener('click',function(){tr.scrollBy({left:(+b.getAttribute('data-dir'))*Math.max(240,tr.clientWidth*.8),behavior:'smooth'})});
+      b.addEventListener('click',function(){
+        tr.scrollBy({left:(+b.getAttribute('data-dir'))*Math.max(240,tr.clientWidth*.8),behavior:'smooth'});
+        setTimeout(updCount, 400); // Обновляем счетчик после прокрутки
+      });
     });
     tr.addEventListener('keydown',function(e){
       if(e.key==='ArrowRight'){tr.scrollBy({left:300,behavior:'smooth'});e.preventDefault()}
