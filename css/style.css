@@ -757,21 +757,22 @@ img:not([src]) {
   padding: 48px 0 56px;
   font-size: 16px;
   color: var(--ink);
+  border-top: 1px solid var(--line);
 }
 
 /* Копирайт сверху по центру */
 .footer-copy-top {
   text-align: center;
-  font-size: 15px;
-  opacity: 0.7;
+  font-size: 16px;
+  opacity: 0.8;
   padding-bottom: 32px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 48px;
 }
 
-/* Две колонки: ссылки и соцсети */
+/* Контейнер для двух колонок */
 .footer-content {
-  display: flex;
+  display: flex !important;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
@@ -779,42 +780,43 @@ img:not([src]) {
 }
 
 /* Левая колонка (политики) */
-.footer-links {
-  display: flex;
-  flex-direction: column;
+.f-links {
+  display: flex !important;
+  flex-direction: column !important;
   gap: 16px;
-  max-width: 400px;
+  max-width: 450px;
 }
 
-.footer-links a {
+.f-links a {
   color: var(--ink);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s ease;
   line-height: 1.4;
   font-size: 18px;
+  text-align: left;
 }
 
-.footer-links a:hover {
+.f-links a:hover {
   border-bottom-color: var(--ink);
 }
 
 /* Правая колонка (соцсети + сноска) */
-.footer-socials-wrap {
+.f-socials-wrap {
   display: flex;
   flex-direction: column;
-  align-items: flex-end; /* Выравниваем по правому краю */
+  align-items: flex-end;
   max-width: 300px;
 }
 
-.footer-socials {
-  display: flex;
-  flex-direction: column; /* Соцсети в столбик */
+.f-socials {
+  display: flex !important;
+  flex-direction: column !important; /* Соцсети в столбик */
   gap: 16px;
-  align-items: flex-end; /* Текст по правому краю */
+  align-items: flex-end;
 }
 
-.footer-socials a {
+.f-socials a {
   color: var(--ink);
   text-decoration: none;
   font-size: 18px;
@@ -822,19 +824,20 @@ img:not([src]) {
   letter-spacing: 0.05em;
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s ease;
+  text-align: right;
 }
 
-.footer-socials a:hover {
+.f-socials a:hover {
   border-bottom-color: var(--ink);
 }
 
-/* Сноска про Meta под соцсетями */
-.footer-note {
+/* Сноска про Meta */
+.f-note {
   margin-top: 24px;
   font-size: 13px;
   color: var(--ph);
   line-height: 1.5;
-  text-align: right; /* Тоже по правому краю */
+  text-align: right;
 }
 
 /* Мобильная версия */
@@ -847,19 +850,22 @@ img:not([src]) {
     align-items: center;
     text-align: center;
   }
-  .footer-links {
+  .f-links {
     align-items: center;
     max-width: 100%;
   }
-  .footer-socials-wrap {
+  .f-links a {
+    text-align: center;
+  }
+  .f-socials-wrap {
     align-items: center;
     max-width: 100%;
     margin-top: 16px;
   }
-  .footer-socials {
+  .f-socials {
     align-items: center;
   }
-  .footer-note {
+  .f-note {
     text-align: center;
   }
 }
