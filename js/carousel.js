@@ -3,6 +3,16 @@
   var d=document,js=d.documentElement.classList.contains('js');
   [].forEach.call(d.querySelectorAll('.hs'),function(hs){
     var tr=hs.querySelector('.hs-track');if(!tr)return;
+        // ЗАКОЛЬЦОВКА: клонируем карточки для бесконечной прокрутки
+    var isMobile = window.matchMedia('(max-width: 760px)').matches;
+    if (isMobile) {
+      var cards = [].slice.call(tr.querySelectorAll('.acard'));
+      cards.forEach(function(card){
+        var clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true'); // Скрываем от скринридеров
+        tr.appendChild(clone);
+      });
+    }
     [].forEach.call(tr.children,function(k,i){k.style.setProperty('--i',i)});
     if(js&&'IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){hs.classList.add('in');io.disconnect()}})},{threshold:.15,rootMargin:'0px 0px -4% 0px'});
@@ -11,7 +21,6 @@
     var cnt=hs.querySelector('.hs-count');
     function updCount(){
       if(!cnt)return;
-      // Ищем только теги <a> и <article> с классом acard, игнорируя всё остальное
       var cards = tr.querySelectorAll('a.acard, article.acard');
       var total = cards.length; 
       var idx = 1;
@@ -24,15 +33,40 @@
           }
         }
       }
+      if (idx > total) idx = total;
       cnt.textContent = idx + ' / ' + total;
     }
+
     tr.addEventListener('scroll',updCount);
     updCount();
 
     [].forEach.call(hs.querySelectorAll('.hs-btn'),function(b){
       b.addEventListener('click',function(){
-        tr.scrollBy({left:(+b.getAttribute('data-dir'))*Math.max(240,tr.clientWidth*.8),behavior:'smooth'});
-        setTimeout(updCount, 400); // Обновляем счетчик после прокрутки
+        var dir = +b.getAttribute('data-dir');
+        var scrollAmount = 296; // 280px (карточка) + 16px (отступ)
+        
+        // Логика закольцовки для кнопок
+        if (isMobile) {
+          var total = tr.querySelectorAll('.acard').length;
+          var originalTotal = total / 2;
+          var currentIdx = Math.round(tr.scrollLeft / scrollAmount);
+          
+          if (dir === 1 && currentIdx >= originalTotal - 1) {
+            // Если мы в конце первой половины, перепрыгиваем в начало
+            tr.scrollTo({left: 0, behavior: 'auto'});
+            setTimeout(function(){ tr.scrollBy({left: scrollAmount, behavior: 'smooth'}); }, 50);
+          } else if (dir === -1 && currentIdx <= 0) {
+            // Если в начале, прыгаем в конец
+            tr.scrollTo({left: scrollAmount * originalTotal, behavior: 'auto'});
+            setTimeout(function(){ tr.scrollBy({left: -scrollAmount, behavior: 'smooth'}); }, 50);
+          } else {
+            tr.scrollBy({left: dir * scrollAmount, behavior:'smooth'});
+          }
+        } else {
+          tr.scrollBy({left: dir * Math.max(240, tr.clientWidth * .8), behavior:'smooth'});
+        }
+        
+        setTimeout(updCount, 400); 
       });
     });
     tr.addEventListener('keydown',function(e){
