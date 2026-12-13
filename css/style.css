@@ -922,3 +922,14 @@ img:not([src]) {
     text-align: center !important;
   }
 }
+/* Убираем серую полосу при тапе на ссылки и кнопки на мобильных */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Оставляем видимую обводку только для клавиатуры (для доступности) */
+a:focus-visible,
+button:focus-visible {
+  outline: 1px dashed var(--ink) !important;
+  outline-offset: 4px;
+}
