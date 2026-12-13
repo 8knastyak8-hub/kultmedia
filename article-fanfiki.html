@@ -91,5 +91,21 @@
 
 <footer>Учебная публикация магистратуры «Управление в креативных индустриях», 2026.</footer>
 <script src="js/site.js"></script>
+  <script>
+  // Проверяем, откуда пришел пользователь
+  var urlParams = new URLSearchParams(window.location.search);
+  var from = urlParams.get('from');
+  var backLink = document.getElementById('back-link');
+  
+  if (from === 'home' && backLink) {
+    // Если пришли с главной, меняем ссылку и текст
+    backLink.href = 'index.html#home-articles';
+    backLink.textContent = '← На главную';
+  } else if (backLink) {
+    // Если пришли с авторов, меняем текст
+    backLink.href = 'authors.html#articles';
+    backLink.textContent = '← Все статьи';
+  }
+</script>
 </body>
 </html>
