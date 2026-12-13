@@ -170,7 +170,6 @@ html{scroll-behavior:smooth}
 /* night */
 :root.night{--bg:#0B0B0B;--ink:#F3F3F3;--dark:#1B1B1B;--accent:#B24A63;--line:rgba(255,255,255,.28);--line2:rgba(255,255,255,.5);--ph:rgba(255,255,255,.55)}
 html{background:var(--bg)}
-html.anim,html.anim *{transition:background-color 1.1s ease,color 1.1s ease,border-color 1.1s ease,outline-color 1.1s ease}
 /* night: white blocks, white checkboxes */
 :root.night .band,:root.night .dark{background:#FFFFFF;color:#2A2A2A}
 :root.night .check input{border-color:#FFFFFF}
