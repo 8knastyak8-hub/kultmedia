@@ -50,24 +50,21 @@
     [].forEach.call(hs.querySelectorAll('.hs-btn'),function(b){
       b.addEventListener('click',function(){
         var dir = +b.getAttribute('data-dir');
-        var scrollAmount = 296; // 280px (карточка) + 16px (отступ)
+        var cardWidth = 296; // Ширина карточки + отступ (280 + 16)
         
-        // Логика закольцовки для кнопок
         if (isMobile) {
-          var total = tr.querySelectorAll('.acard').length;
-          var originalTotal = total / 2;
-          var currentIdx = Math.round(tr.scrollLeft / scrollAmount);
+          var allCards = tr.querySelectorAll('.acard');
+          var originalTotal = Math.ceil(allCards.length / 2);
+          var currentIdx = Math.round(tr.scrollLeft / cardWidth);
           
           if (dir === 1 && currentIdx >= originalTotal - 1) {
-            // Если мы в конце первой половины, перепрыгиваем в начало
+            // Прыжок в начало при листании вправо в конце
             tr.scrollTo({left: 0, behavior: 'auto'});
-            setTimeout(function(){ tr.scrollBy({left: scrollAmount, behavior: 'smooth'}); }, 50);
           } else if (dir === -1 && currentIdx <= 0) {
-            // Если в начале, прыгаем в конец
-            tr.scrollTo({left: scrollAmount * originalTotal, behavior: 'auto'});
-            setTimeout(function(){ tr.scrollBy({left: -scrollAmount, behavior: 'smooth'}); }, 50);
+            // Прыжок в конец при листании влево в начале
+            tr.scrollTo({left: cardWidth * originalTotal, behavior: 'auto'});
           } else {
-            tr.scrollBy({left: dir * scrollAmount, behavior:'smooth'});
+            tr.scrollBy({left: dir * cardWidth, behavior:'smooth'});
           }
         } else {
           tr.scrollBy({left: dir * Math.max(240, tr.clientWidth * .8), behavior:'smooth'});
