@@ -591,3 +591,23 @@ p.art-source + p.art-source {
     text-align: left !important;
   }
 }
+/* === ЗАЩИТА ОТ СИСТЕМНОЙ ТЁМНОЙ ТЕМЫ === */
+:root {
+  color-scheme: light !important; /* запрещаем браузеру инвертировать цвета */
+}
+
+html, body {
+  background-color: #FFFFFF !important;
+  color: #2A2A2A !important;
+}
+
+/* Принудительно возвращаем светлый фон всем блокам, даже если сработала системная тема */
+.band, .dark {
+  background-color: #141414 !important;
+  color: #FFFFFF !important;
+}
+
+/* Запрещаем авто-инверсию для картинок и SVG */
+img, svg {
+  color-scheme: light !important;
+}
