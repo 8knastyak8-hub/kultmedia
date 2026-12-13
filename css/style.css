@@ -902,38 +902,38 @@ img:not([src]) {
 
 /* === Исправление карусели на мобильных === */
 @media (max-width: 760px) {
-  /* Настраиваем контейнер карусели */
+  /* Центрируем карусель и добавляем отступы по бокам */
   .hs-track {
-    padding: 4px 20px 20px !important; /* Отступы по бокам */
-    gap: 16px !important; /* Расстояние между карточками */
-    scroll-snap-type: x mandatory; /* Жесткая привязка к карточке при прокрутке */
+    padding: 4px 32px 20px 32px !important; /* Добавили по 32px слева и справа */
+    gap: 16px !important;
+    scroll-snap-type: x mandatory;
   }
 
-  /* Настраиваем ширину карточки */
+  /* Делаем карточку уже */
   .hs-track > .acard, 
   .hs-track > a.acard,
   .hs-track > article.acard {
-    width: 82vw !important; /* Карточка занимает 82% ширины экрана */
-    max-width: 340px !important;
+    width: 75vw !important; /* Карточка занимает 75% ширины экрана (было 82%) */
+    max-width: 300px !important; /* Ограничиваем максимальную ширину */
     margin: 0 !important;
-    scroll-snap-align: center; /* Карточка центрируется при остановке */
+    scroll-snap-align: center;
   }
 
-  /* Убираем лишние внутренние отступы, чтобы текст не распирал карточку */
+  /* Убираем лишние внутренние отступы */
   .acard {
-    padding: 24px 20px !important;
-    min-height: 220px !important; /* Уменьшаем высоту, чтобы не было пустоты */
-    gap: 10px !important;
+    padding: 20px 16px !important; /* Уменьшили отступы внутри карточки */
+    min-height: 200px !important;
+    gap: 12px !important;
   }
 
-  /* Настраиваем шрифты внутри карточки */
+  /* Настраиваем шрифты */
   .acard h3 {
-    font-size: 24px !important; /* Делаем заголовок чуть меньше */
+    font-size: 20px !important; /* Еще немного уменьшили заголовок */
     line-height: 1.2 !important;
   }
   
   .acard p {
-    font-size: 16px !important;
+    font-size: 15px !important;
     line-height: 1.4 !important;
   }
 }
