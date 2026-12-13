@@ -651,3 +651,13 @@ img:not([src]) {
   text-align: center;
   opacity: 0.8;
 }
+.hs-btns {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 16px !important;
+  margin-top: 24px !important;
+  margin-bottom: 48px !important; /* Добавили отступ снизу */
+  width: 100% !important;
+  max-width: 100% !important;
+}
