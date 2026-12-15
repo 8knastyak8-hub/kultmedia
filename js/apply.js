@@ -82,16 +82,14 @@
     if (user){ showForm(); } else { showAuth(); }
   });
 
-dlg.addEventListener('close', function(){
-  authForm.reset();
-  formBox.reset();
-  // При закрытии проверяем, вошёл ли пользователь
-  if (auth.currentUser) {
-    showForm();   // если вошёл — сразу форма заявки
-  } else {
-    showAuth();   // если нет — форма входа
-    setMode('reg');
-  }
-});
+  dlg.addEventListener('close', function(){
+    authForm.reset();
+    formBox.reset();
+    if (auth.currentUser) {
+      showForm();
+    } else {
+      showAuth();
+      setMode('reg');
+    }
   });
 })();
