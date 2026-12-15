@@ -1,0 +1,102 @@
+/* Админка: Firebase Auth + все заявки и заказы из Firestore */
+(function(){
+  var d = document;
+  var loginForm = d.getElementById('admin-login');
+  var panel = d.getElementById('admin-panel');
+  var lead = d.getElementById('admin-lead');
+  var outBtn = d.getElementById('admin-out');
+  if (!loginForm) return;
+
+  if (!firebase.apps.length) firebase.initializeApp(window.KULT_FIREBASE_CONFIG);
+  var auth = firebase.auth();
+  var db = firebase.firestore();
+
+  // ВПИШИТЕ СЮДА EMAIL АДМИНА — тот же, что в правилах Firestore
+  var ADMIN_EMAIL = 'ваш-email@example.com';
+
+  function statusClass(s){
+    if (s === 'Принято') return 'st-ok';
+    if (s === 'Отказ') return 'st-no';
+    return 'st-wait';
+  }
+
+  function renderReqs(list){
+    var box = d.getElementById('admin-reqs');
+    if (!list.length){ box.innerHTML = '<div class="empty"><p>Заявок пока нет.</p></div>'; return; }
+    box.innerHTML = list.map(function(r, i){
+      return '<div class="adm-row">' +
+        '<div><b>' + (r.title || 'Без названия') + '</b> · ' + (r.genre || '') +
+        ' · ' + (r.author || '') + ' (' + (r.email || '') + ')</div>' +
+        '<div class="adm-status ' + statusClass(r.status) + '">' + (r.status || '') + '</div>' +
+        '<select class="adm-sel" data-id="' + r.id + '">' +
+          ['Принято','На рассмотрении','Отказ'].map(function(s){
+            return '<option' + (s === r.status ? ' selected' : '') + '>' + s + '</option>';
+          }).join('') +
+        '</select>' +
+      '</div>';
+    }).join('');
+
+    [].forEach.call(box.querySelectorAll('.adm-sel'), function(sel){
+      sel.addEventListener('change', function(){
+        var id = sel.getAttribute('data-id');
+        db.collection('requests').doc(id).update({ status: sel.value })
+          .then(function(){ loadAll(); })
+          .catch(function(err){ alert('Ошибка: ' + err.message); });
+      });
+    });
+  }
+
+  function renderOrders(list){
+    var box = d.getElementById('admin-orders');
+    if (!list.length){ box.innerHTML = '<div class="empty"><p>Заказов пока нет.</p></div>'; return; }
+    box.innerHTML = list.map(function(o){
+      return '<div class="adm-row"><div><b>Заказ</b> · ' + (o.name || '') + ' (' + (o.email || '') + ')</div></div>';
+    }).join('');
+  }
+
+  function loadAll(){
+    db.collection('requests').get().then(function(snap){
+      var list = snap.docs.map(function(doc){
+        var data = doc.data(); data.id = doc.id; return data;
+      });
+      list.sort(function(a, b){
+        var ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+        var tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+        return tb - ta;
+      });
+      renderReqs(list);
+    }).catch(function(err){
+      d.getElementById('admin-reqs').innerHTML = '<div class="empty"><p>Ошибка: ' + err.message + '</p></div>';
+    });
+
+    db.collection('orders').get().then(function(snap){
+      renderOrders(snap.docs.map(function(doc){ return doc.data(); }));
+    }).catch(function(){});
+  }
+
+  loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!loginForm.checkValidity()){ loginForm.reportValidity(); return; }
+    var email = d.getElementById('admin-email').value.trim();
+    var pw = d.getElementById('admin-pw').value;
+    auth.signInWithEmailAndPassword(email, pw)
+      .then(function(){ loginForm.reset(); })
+      .catch(function(){ alert('Неверный email или пароль'); });
+  });
+
+  outBtn.addEventListener('click', function(){ auth.signOut(); });
+
+  auth.onAuthStateChanged(function(user){
+    if (user && user.email === ADMIN_EMAIL){
+      loginForm.hidden = true;
+      lead.hidden = true;
+      panel.hidden = false;
+      loadAll();
+    } else {
+      loginForm.hidden = false;
+      lead.hidden = false;
+      panel.hidden = true;
+      if (user) alert('Этот аккаунт не является администратором.');
+    }
+  });
+})();
