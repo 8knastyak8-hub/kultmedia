@@ -1414,3 +1414,19 @@ body .wrap.wide > p.apply-cta .btn {
   font-size: 16px;
   line-height: 1.5;
 }
+/* Выравнивание шапки карточки в админке — как в кабинете */
+.adm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-align: left;
+}
+.adm-title {
+  text-align: left;
+}
+.adm-meta {
+  justify-content: flex-start;
+  text-align: left;
+}
