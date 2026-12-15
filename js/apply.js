@@ -71,7 +71,7 @@
       title: formBox.elements['title'].value.trim(),
       genre: formBox.elements['genre'].value,
       fileName: fileName,
-      status: 'Принято',
+  status: 'На рассмотрении',
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     })
     .then(function(){ formBox.reset(); showOk(); })
