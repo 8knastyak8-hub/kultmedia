@@ -1498,25 +1498,25 @@ body .wrap.wide > p.apply-cta .btn {
   font-size: 16px;
 }
 
-/* Кнопка «Отозвать» — компактная, в одну линию с жанром */
+/* Кнопка «Отозвать» — чёрная, компактная */
 .req-revoke {
   font: inherit;
   font-size: 14px;
-  color: var(--accent);
+  color: var(--ink);
   background: none;
   border: 0;
-  border-bottom: 1px solid var(--accent);
+  border-bottom: 1px solid var(--ink);
   border-radius: 0;
   padding: 0 0 2px 0;
   cursor: pointer;
   line-height: 1.2;
-  margin-left: auto; /* прижимает кнопку к правому краю строки */
+  margin-left: auto;
   align-self: center;
 }
 .req-revoke:hover {
   background: none;
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 
 @media (max-width: 600px) {
