@@ -1159,15 +1159,14 @@ body .wrap.wide > p.apply-cta .btn {
   color: var(--ink);
 }
 
+/* Статус заявки — всегда чёрный */
 .req-status {
   font-family: var(--script);
   font-size: clamp(22px, 2.4vw, 28px);
   line-height: 1.1;
   white-space: nowrap;
+  color: var(--ink) !important; /* чёрный, как основной текст */
 }
-.req-status.st-ok { color: #2e7d32; }
-.req-status.st-wait { color: #b26a00; }
-.req-status.st-no { color: #b3261e; }
 
 .req-meta {
   display: flex;
