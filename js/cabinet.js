@@ -62,7 +62,8 @@
           '<div class="req-status ' + cls + '" style="font-family:var(--script);font-size:clamp(22px,2.4vw,28px);line-height:1;white-space:nowrap;">' + (r.status || '') + '</div>' +
         '</div>' +
         '<div class="req-meta" style="display:flex;align-items:baseline;gap:8px 16px;font-size:15px;color:var(--ph);line-height:1.2;">' +
-          (r.genre ? '<span class="req-genre" style="text-transform:uppercase;letter-spacing:.08em;font-size:14px;">' + r.genre + '</span>' : '') +
+          (r.genre ? '<span class="req-genre" style="text-transform:uppercase;letter-spacing:.08em;font-size:15px;">' + r.genre + '</span>' : '') +
+          (r.city ? '<span class="req-city" style="font-size:15px;">' + r.city + '</span>' : '') +
           (r.author ? '<span class="req-author" style="font-size:15px;">' + r.author + '</span>' : '') +
         '</div>' +
         (canRevoke ? '<button class="req-revoke" type="button" data-id="' + r.id + '" style="align-self:flex-start;font:inherit;font-size:15px;color:var(--accent);background:none;border:1px solid var(--accent);padding:6px 14px;cursor:pointer;">Отозвать</button>' : '') +
@@ -83,6 +84,7 @@
       });
     });
   }
+
   function loadRequests(user){
     db.collection('requests')
       .where('email', '==', user.email)
@@ -123,9 +125,7 @@
     }
   });
 
-  logout.addEventListener('click', function(){
-    auth.signOut();
-  });
+  logout.addEventListener('click', function(){ auth.signOut(); });
 
   links.forEach(function(a){
     a.addEventListener('click', function(e){
