@@ -1628,27 +1628,66 @@ body .wrap.wide > p.apply-cta .btn {
   font-size: clamp(24px, 2.8vw, 28px);
 }
 
-/* Тёмная тема для статьи */
+/* === Тёмная тема для статьи === */
 body.article-dark {
-  background: #0B0B0B;
-  color: #F3F3F3;
+  background: #0B0B0B !important;
+  color: #F3F3F3 !important;
 }
+
+/* Текст статьи, заголовки, списки, цитаты */
+body.article-dark .art-body,
+body.article-dark .art-body p,
+body.article-dark .art-body li,
 body.article-dark .art-title,
 body.article-dark .art-h,
+body.article-dark .art-lead,
 body.article-dark .art-back,
 body.article-dark .art-fig figcaption,
-body.article-dark .art-source {
-  color: #F3F3F3;
+body.article-dark .art-source,
+body.article-dark .art-source a {
+  color: #F3F3F3 !important;
 }
-body.article-dark .art-lead {
-  border-bottom-color: rgba(255,255,255,.3);
+
+/* Разделительные линии */
+body.article-dark .art-lead,
+body.article-dark .art-source,
+body.article-dark .read-tools {
+  border-color: rgba(255,255,255,.3) !important;
 }
-body.article-dark .art-source {
-  border-top-color: rgba(255,255,255,.3);
-  color: rgba(255,255,255,.6);
+
+/* Кнопки настроек чтения */
+body.article-dark .read-btn {
+  color: #F3F3F3 !important;
+  border-color: rgba(255,255,255,.4) !important;
 }
-body.article-dark .ann-svg path.d,
-body.article-dark .ann-svg .dot {
-  stroke: #F3F3F3;
-  fill: #F3F3F3;
+body.article-dark .read-btn[aria-pressed="true"] {
+  background: #F3F3F3 !important;
+  color: #0B0B0B !important;
+  border-color: #F3F3F3 !important;
+}
+body.article-dark .read-label {
+  color: rgba(255,255,255,.6) !important;
+}
+
+/* Меню и футер — тоже тёмные */
+body.article-dark .menu {
+  background: #0B0B0B !important;
+  border-bottom-color: rgba(255,255,255,.2) !important;
+}
+body.article-dark .menu a,
+body.article-dark .menu-btn {
+  color: #F3F3F3 !important;
+}
+body.article-dark .site-footer {
+  border-top-color: rgba(255,255,255,.2) !important;
+}
+body.article-dark .f-links a,
+body.article-dark .f-socials a {
+  color: #F3F3F3 !important;
+}
+body.article-dark .f-note {
+  color: rgba(255,255,255,.55) !important;
+}
+body.article-dark .stroke {
+  color: #F3F3F3 !important;
 }
