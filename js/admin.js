@@ -20,45 +20,65 @@
     return 'st-wait';
   }
 
-  function renderReqs(list){
-    var box = d.getElementById('admin-reqs');
-    if (!list.length){ box.innerHTML = '<div class="empty"><p>Заявок пока нет.</p></div>'; return; }
-    box.innerHTML = list.map(function(r, i){
-      var textPreview = (r.text || '').slice(0, 300) + ((r.text || '').length > 300 ? '…' : '');
-      return '<div class="adm-row">' +
-        '<div><b>' + (r.title || 'Без названия') + '</b> · ' + (r.genre || '') +
-        ' · ' + (r.author || '') + ' (' + (r.email || '') + ')</div>' +
-        '<div class="adm-status ' + statusClass(r.status) + '">' + (r.status || '') + '</div>' +
-        '<select class="adm-sel" data-id="' + r.id + '">' +
-          ['Принято','На рассмотрении','Отказ'].map(function(s){
-            return '<option' + (s === r.status ? ' selected' : '') + '>' + s + '</option>';
-          }).join('') +
-        '</select>' +
-        '<button class="adm-del" type="button" data-id="' + r.id + '">Удалить</button>' +
-        '<div class="adm-text">' + (textPreview || '—') + '</div>' +
-      '</div>';
-    }).join('');
+function renderReqs(list){
+  var box = d.getElementById('admin-reqs');
+  if (!list.length){ box.innerHTML = '<div class="empty"><p>Заявок пока нет.</p></div>'; return; }
+  box.innerHTML = list.map(function(r, i){
+    var full = r.text || '';
+    var preview = full.slice(0, 300) + (full.length > 300 ? '…' : '');
+    var hasMore = full.length > 300;
+    return '<div class="adm-row">' +
+      '<div><b>' + (r.title || 'Без названия') + '</b> · ' + (r.genre || '') +
+      ' · ' + (r.author || '') + ' (' + (r.email || '') + ')</div>' +
+      '<div class="adm-status ' + statusClass(r.status) + '">' + (r.status || '') + '</div>' +
+      '<select class="adm-sel" data-id="' + r.id + '">' +
+        ['Принято','На рассмотрении','Отказ'].map(function(s){
+          return '<option' + (s === r.status ? ' selected' : '') + '>' + s + '</option>';
+        }).join('') +
+      '</select>' +
+      '<button class="adm-del" type="button" data-id="' + r.id + '">Удалить</button>' +
+      '<div class="adm-text" data-full="' + full.replace(/"/g, '&quot;') + '">' + (preview || '—') + '</div>' +
+      (hasMore ? '<button class="adm-more" type="button">Показать текст</button>' : '') +
+    '</div>';
+  }).join('');
 
-    [].forEach.call(box.querySelectorAll('.adm-sel'), function(sel){
-      sel.addEventListener('change', function(){
-        var id = sel.getAttribute('data-id');
-        db.collection('requests').doc(id).update({ status: sel.value })
+  [].forEach.call(box.querySelectorAll('.adm-sel'), function(sel){
+    sel.addEventListener('change', function(){
+      var id = sel.getAttribute('data-id');
+      db.collection('requests').doc(id).update({ status: sel.value })
+        .then(function(){ loadAll(); })
+        .catch(function(err){ alert('Ошибка: ' + err.message); });
+    });
+  });
+
+  [].forEach.call(box.querySelectorAll('.adm-del'), function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-id');
+      if (confirm('Удалить эту заявку?')){
+        db.collection('requests').doc(id).delete()
           .then(function(){ loadAll(); })
           .catch(function(err){ alert('Ошибка: ' + err.message); });
-      });
+      }
     });
+  });
 
-    [].forEach.call(box.querySelectorAll('.adm-del'), function(btn){
-      btn.addEventListener('click', function(){
-        var id = btn.getAttribute('data-id');
-        if (confirm('Удалить эту заявку?')){
-          db.collection('requests').doc(id).delete()
-            .then(function(){ loadAll(); })
-            .catch(function(err){ alert('Ошибка: ' + err.message); });
-        }
-      });
+  [].forEach.call(box.querySelectorAll('.adm-more'), function(btn){
+    btn.addEventListener('click', function(){
+      var row = btn.closest('.adm-row');
+      var textEl = row.querySelector('.adm-text');
+      if (!textEl) return;
+      if (btn.textContent === 'Показать текст'){
+        textEl.textContent = textEl.getAttribute('data-full');
+        textEl.style.maxHeight = 'none';
+        btn.textContent = 'Свернуть';
+      } else {
+        textEl.textContent = textEl.textContent.slice(0, 300) + '…';
+        textEl.style.maxHeight = '120px';
+        btn.textContent = 'Показать текст';
+      }
     });
-  }
+  });
+}
 
   function renderOrders(list){
     var box = d.getElementById('admin-orders');
