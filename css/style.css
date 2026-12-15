@@ -1517,3 +1517,25 @@ body .wrap.wide > p.apply-cta .btn {
   padding-left: 0 !important;
   margin-left: 0 !important;
 }
+@media (max-width: 760px) {
+  /* Центрируем соцсети в футере на мобильных */
+  .f-socials-wrap {
+    align-items: center !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .f-socials {
+    display: flex !important;
+    flex-direction: row !important; /* Соцсети в строку */
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 16px !important;
+    width: 100% !important;
+  }
+
+  .f-socials a {
+    text-align: center !important;
+  }
+}
