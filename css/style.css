@@ -944,3 +944,25 @@ img:not([src]) {
 .req-genre{font-size:15px;opacity:.7;margin-left:8px}
 .req-date{font-size:14px;opacity:.6}
 .adm-sel{font:inherit;font-size:16px;border:1px solid var(--ink);background:transparent;padding:6px 10px}
+/* Кнопка «Отправить заявку» под шагами */
+.apply-cta {
+  text-align: center;
+  margin: 36px auto 0;
+  width: 100%;
+}
+
+.apply-cta .btn {
+  font-size: clamp(18px, 3vw, 22px);
+  padding: 12px 36px;
+  min-height: 48px;
+}
+
+@media (max-width: 600px) {
+  .apply-cta {
+    margin-top: 24px;
+  }
+  .apply-cta .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
