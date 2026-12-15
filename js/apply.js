@@ -18,6 +18,15 @@
   var tabLogin = d.getElementById('ap-tab-login');
   var authSubmit = d.getElementById('ap-auth-submit');
   var mode = 'reg';
+  var apText = d.getElementById('ap-text');
+var apCount = d.getElementById('ap-count');
+if (apText && apCount) {
+  apText.addEventListener('input', function(){
+    var len = apText.value.length;
+    apCount.textContent = len.toLocaleString('ru-RU') + ' / 15 000';
+    apCount.style.color = len > 15000 ? '#b3261e' : '';
+  });
+}
 
   function setMode(m){
     mode = m;
