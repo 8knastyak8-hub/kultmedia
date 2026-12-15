@@ -1094,3 +1094,19 @@ body .wrap.wide > p.apply-cta .btn {
   background: var(--accent);
   color: #fff;
 }
+/* Кнопка «Показать текст» в админке */
+.adm-more {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--line2);
+  border-radius: 0;
+  padding: 4px 12px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.adm-more:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
