@@ -11,7 +11,6 @@
   var auth = firebase.auth();
   var db = firebase.firestore();
 
-  // ВПИШИТЕ СЮДА EMAIL АДМИНА — тот же, что в правилах Firestore
   var ADMIN_EMAIL = 'aak0koreva@yandex.ru';
 
   function statusClass(s){
@@ -35,7 +34,6 @@
         '</div>' +
         '<div class="adm-meta">' +
           (r.genre ? '<span>' + r.genre + '</span>' : '') +
-          (r.city ? '<span>' + r.city + '</span>' : '') +
           (r.author ? '<span>' + r.author + '</span>' : '') +
           (r.email ? '<span>' + r.email + '</span>' : '') +
         '</div>' +
@@ -71,24 +69,6 @@
         }
       });
     });
-
-    [].forEach.call(box.querySelectorAll('.adm-more'), function(btn){
-      btn.addEventListener('click', function(){
-        var row = btn.closest('.adm-row');
-        var textEl = row.querySelector('.adm-text');
-        if (!textEl) return;
-        if (btn.textContent === 'Показать текст'){
-          textEl.textContent = textEl.getAttribute('data-full');
-          textEl.style.maxHeight = 'none';
-          btn.textContent = 'Свернуть';
-        } else {
-          textEl.textContent = textEl.textContent.slice(0, 300) + '…';
-          textEl.style.maxHeight = '120px';
-          btn.textContent = 'Показать текст';
-        }
-      });
-    });
-  }
 
     [].forEach.call(box.querySelectorAll('.adm-more'), function(btn){
       btn.addEventListener('click', function(){
@@ -148,24 +128,17 @@
 
   outBtn.addEventListener('click', function(){ auth.signOut(); });
 
-auth.onAuthStateChanged(function(user){
-  if (user && user.email === ADMIN_EMAIL){
-    loginForm.hidden = true;
-    lead.hidden = true;
-    panel.hidden = false;
-    loadAll();
-  } else {
-    loginForm.hidden = false;   // ← форма видна, если не админ
-    lead.hidden = false;
-    panel.hidden = true;
-    if (user) alert('Этот аккаунт не является администратором.');
-  }
-});
-  // Страховка: если Firebase молчит, покажем форму входа через 1.5 секунды
-  setTimeout(function(){
-    if (loginForm.hidden && panel.hidden){
+  auth.onAuthStateChanged(function(user){
+    if (user && user.email === ADMIN_EMAIL){
+      loginForm.hidden = true;
+      lead.hidden = true;
+      panel.hidden = false;
+      loadAll();
+    } else {
       loginForm.hidden = false;
       lead.hidden = false;
+      panel.hidden = true;
+      if (user) alert('Этот аккаунт не является администратором.');
     }
-  }, 1500);
+  });
 })();
