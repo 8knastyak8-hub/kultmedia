@@ -56,9 +56,15 @@
     box.innerHTML = list.map(function(r){
       var cls = r.status === 'Принято' ? 'st-ok' : (r.status === 'Отказ' ? 'st-no' : 'st-wait');
       var canRevoke = (r.status === 'На рассмотрении');
-      return '<div class="req-item">' +
-        '<div><b>' + (r.title || 'Без названия') + '</b><span class="req-genre">' + (r.genre || '') + '</span></div>' +
-        '<div class="req-status ' + cls + '">' + (r.status || '') + '</div>' +
+      return '<div class="req-card">' +
+        '<div class="req-head">' +
+          '<div class="req-title">' + (r.title || 'Без названия') + '</div>' +
+          '<div class="req-status ' + cls + '">' + (r.status || '') + '</div>' +
+        '</div>' +
+        '<div class="req-meta">' +
+          (r.genre ? '<span class="req-genre">' + r.genre + '</span>' : '') +
+          (r.author ? '<span class="req-author">' + r.author + '</span>' : '') +
+        '</div>' +
         (canRevoke ? '<button class="req-revoke" type="button" data-id="' + r.id + '">Отозвать</button>' : '') +
       '</div>';
     }).join('');
