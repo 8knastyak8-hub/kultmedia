@@ -1003,3 +1003,16 @@ body .wrap.wide > .apply-cta {
   width: 100% !important;
   position: static !important;
 }
+/* ЖЁСТКО: кнопка заявки под шагами */
+body .wrap.wide > p.apply-cta {
+  display: block !important;
+  text-align: center !important;
+  margin: 40px auto 0 !important;
+  width: 100% !important;
+}
+body .wrap.wide > p.apply-cta .btn {
+  display: inline-block !important;
+  font-size: clamp(18px, 3vw, 22px) !important;
+  padding: 12px 36px !important;
+  min-height: 48px !important;
+}
