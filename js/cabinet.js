@@ -1,51 +1,137 @@
-/* личный кабинет: форма входа/регистрации и боковое меню */
+/* Личный кабинет: Firebase Auth + заявки из Firestore */
 (function(){
-  var d=document,auth=d.getElementById('auth'),panels=d.getElementById('panels'),side=d.getElementById('cab-side');
-  if(!auth||!panels)return;
-  var form=d.getElementById('auth-form'),tabReg=d.getElementById('tab-reg'),tabLogin=d.getElementById('tab-login'),submit=d.getElementById('auth-submit'),logout=d.getElementById('logout'),links=[].slice.call(side.querySelectorAll('a[data-p]'));
-  var mode='reg',KEY='kult-auth';
-  function authed(){try{return sessionStorage.getItem(KEY)==='1'}catch(e){return window.__kultAuth===true}}
-  function setAuthed(v){try{if(v)sessionStorage.setItem(KEY,'1');else sessionStorage.removeItem(KEY)}catch(e){window.__kultAuth=v}}
+  var d = document;
+  var authBox = d.getElementById('auth');
+  var panels = d.getElementById('panels');
+  var side = d.getElementById('cab-side');
+  if (!authBox || !panels) return;
+
+  var form = d.getElementById('auth-form');
+  var tabReg = d.getElementById('tab-reg');
+  var tabLogin = d.getElementById('tab-login');
+  var submit = d.getElementById('auth-submit');
+  var logout = d.getElementById('logout');
+  var links = [].slice.call(side.querySelectorAll('a[data-p]'));
+  var mode = 'reg';
+
+  if (!firebase.apps.length) firebase.initializeApp(window.KULT_FIREBASE_CONFIG);
+  var auth = firebase.auth();
+  var db = firebase.firestore();
+
   function setMode(m){
-    mode=m;
-    tabReg.setAttribute('aria-selected',m==='reg'?'true':'false');
-    tabLogin.setAttribute('aria-selected',m==='login'?'true':'false');
-    submit.textContent=m==='reg'?'Зарегистрироваться':'Войти';
-    [].forEach.call(form.querySelectorAll('[data-only="reg"]'),function(e){e.hidden=m!=='reg';var i=e.querySelector('input');if(i)i.required=(m==='reg')});
-    var pw=form.querySelector('input[name="pw"]');if(pw)pw.setAttribute('autocomplete',m==='reg'?'new-password':'current-password');
+    mode = m;
+    tabReg.setAttribute('aria-selected', m === 'reg' ? 'true' : 'false');
+    tabLogin.setAttribute('aria-selected', m === 'login' ? 'true' : 'false');
+    submit.textContent = m === 'reg' ? 'Зарегистрироваться' : 'Войти';
+    [].forEach.call(form.querySelectorAll('[data-only="reg"]'), function(e){
+      e.hidden = m !== 'reg';
+      var i = e.querySelector('input'); if (i) i.required = (m === 'reg');
+    });
+    var pw = form.querySelector('input[name="pw"]');
+    if (pw) pw.setAttribute('autocomplete', m === 'reg' ? 'new-password' : 'current-password');
   }
-  function panelFromHash(){var h=(location.hash||'').replace('#','');return ['requests','subscriptions','purchases'].indexOf(h)>-1?h:null}
+
+  function panelFromHash(){
+    var h = (location.hash || '').replace('#', '');
+    return ['requests','subscriptions','purchases'].indexOf(h) > -1 ? h : null;
+  }
+
   function select(id){
-    [].forEach.call(panels.querySelectorAll('.panel'),function(p){p.hidden=p.id!=='p-'+id});
-    links.forEach(function(a){if(a.getAttribute('data-p')===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+    [].forEach.call(panels.querySelectorAll('.panel'), function(p){
+      p.hidden = p.id !== 'p-' + id;
+    });
+    links.forEach(function(a){
+      if (a.getAttribute('data-p') === id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
   }
-  function render(){
-    var a=authed();
-    auth.hidden=a;panels.hidden=!a;logout.hidden=!a;
-    side.classList.toggle('locked',!a);
-    if(a)select(panelFromHash()||'requests');
+
+  function renderRequests(list){
+    var box = d.getElementById('req-list');
+    if (!box) return;
+    if (!list.length){
+      box.innerHTML = '<div class="empty"><span class="st">Пока пусто</span><p>Здесь появятся ваши заявки и их статусы.</p><a class="go" href="apply.html">Подать заявку</a></div>';
+      return;
+    }
+    box.innerHTML = list.map(function(r){
+      var cls = r.status === 'Принято' ? 'st-ok' : (r.status === 'Отказ' ? 'st-no' : 'st-wait');
+      return '<div class="req-item">' +
+        '<div><b>' + (r.title || 'Без названия') + '</b><span class="req-genre">' + (r.genre || '') + '</span></div>' +
+        '<div class="req-status ' + cls + '">' + (r.status || '') + '</div>' +
+      '</div>';
+    }).join('');
   }
-  tabReg.addEventListener('click',function(){setMode('reg')});
-  tabLogin.addEventListener('click',function(){setMode('login')});
-  form.addEventListener('submit',function(e){
+
+  function loadRequests(user){
+    db.collection('requests')
+      .where('email', '==', user.email)
+      .get()
+      .then(function(snap){
+        var list = snap.docs.map(function(d){ return d.data(); });
+        list.sort(function(a, b){
+          var ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+          var tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+          return tb - ta;
+        });
+        renderRequests(list);
+      })
+      .catch(function(err){
+        var box = d.getElementById('req-list');
+        if (box) box.innerHTML = '<div class="empty"><p>Ошибка загрузки: ' + err.message + '</p></div>';
+      });
+  }
+
+  tabReg.addEventListener('click', function(){ setMode('reg'); });
+  tabLogin.addEventListener('click', function(){ setMode('login'); });
+
+  form.addEventListener('submit', function(e){
     e.preventDefault();
-    if(!form.checkValidity()){form.reportValidity();return}
-    setAuthed(true);form.reset();render();
+    if (!form.checkValidity()){ form.reportValidity(); return; }
+    var name = (form.elements['name'] || {}).value || '';
+    var email = form.elements['email'].value.trim();
+    var pw = form.elements['pw'].value;
+    if (mode === 'reg'){
+      auth.createUserWithEmailAndPassword(email, pw)
+        .then(function(cred){ return cred.user.updateProfile({ displayName: name.trim() }); })
+        .then(function(){ form.reset(); })
+        .catch(function(err){ alert('Ошибка: ' + err.message); });
+    } else {
+      auth.signInWithEmailAndPassword(email, pw)
+        .then(function(){ form.reset(); })
+        .catch(function(){ alert('Неверный email или пароль'); });
+    }
   });
-  logout.addEventListener('click',function(){setAuthed(false);setMode('reg');render()});
+
+  logout.addEventListener('click', function(){
+    auth.signOut();
+  });
+
   links.forEach(function(a){
-    a.addEventListener('click',function(e){
-      if(!authed()){e.preventDefault();var i=form.querySelector('input');if(i)i.focus();return}
-      e.preventDefault();var id=a.getAttribute('data-p');select(id);
-      if(history.replaceState)history.replaceState(null,'','#'+id);
+    a.addEventListener('click', function(e){
+      if (!auth.currentUser){ e.preventDefault(); var i = form.querySelector('input'); if (i) i.focus(); return; }
+      e.preventDefault();
+      var id = a.getAttribute('data-p');
+      select(id);
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
     });
   });
-  window.addEventListener('hashchange',function(){
-    var h=(location.hash||'').replace('#','');
-    if(!authed()){if(h==='login')setMode('login');if(h==='register')setMode('reg')}
-    else{var p=panelFromHash();if(p)select(p)}
+
+  auth.onAuthStateChanged(function(user){
+    if (user){
+      authBox.hidden = true;
+      panels.hidden = false;
+      logout.hidden = false;
+      side.classList.remove('locked');
+      select(panelFromHash() || 'requests');
+      loadRequests(user);
+    } else {
+      authBox.hidden = false;
+      panels.hidden = true;
+      logout.hidden = true;
+      side.classList.add('locked');
+      setMode((location.hash || '').replace('#','') === 'login' ? 'login' : 'reg');
+    }
   });
-  var h0=(location.hash||'').replace('#','');
-  setMode(h0==='login'?'login':'reg');
-  render();
+
+  setMode('reg');
 })();
