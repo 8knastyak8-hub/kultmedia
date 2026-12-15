@@ -1201,3 +1201,71 @@ body .wrap.wide > p.apply-cta .btn {
   .req-head { flex-direction: column; gap: 6px; }
   .req-status { font-size: 22px; }
 }
+/* === Карточки заявок в личном кабинете (все экраны) === */
+#req-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.req-card {
+  border: 1px solid var(--line2);
+  padding: 20px 24px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.req-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.req-title {
+  font-family: var(--head);
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.req-status {
+  font-family: var(--script);
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.req-status.st-ok { color: #2e7d32; }
+.req-status.st-wait { color: #b26a00; }
+.req-status.st-no { color: #b3261e; }
+
+.req-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 16px;
+  color: var(--ph);
+}
+.req-genre { text-transform: uppercase; letter-spacing: .08em; font-size: 14px; }
+.req-author { font-size: 16px; }
+
+.req-revoke {
+  align-self: flex-start;
+  font: inherit;
+  font-size: 15px;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  padding: 6px 14px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+.req-revoke:hover {
+  background: var(--accent);
+  color: #fff;
+}
