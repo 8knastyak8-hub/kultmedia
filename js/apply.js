@@ -80,7 +80,7 @@
 
     db.collection('requests').add({
       email: user.email,
-      author: user.displayName || '',
+author: (formBox.elements['author'] || {}).value || user.displayName || '',
       city: (formBox.elements['city'] || {}).value || '',
       about: (formBox.elements['about'] || {}).value || '',
       title: formBox.elements['title'].value.trim(),
