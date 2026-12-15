@@ -1110,3 +1110,19 @@ body .wrap.wide > p.apply-cta .btn {
   background: var(--ink);
   color: var(--bg);
 }
+/* Кнопка «Отозвать» в кабинете */
+.req-revoke {
+  font: inherit;
+  font-size: 15px;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  padding: 6px 14px;
+  cursor: pointer;
+  margin-left: 12px;
+}
+.req-revoke:hover {
+  background: var(--accent);
+  color: #fff;
+}
