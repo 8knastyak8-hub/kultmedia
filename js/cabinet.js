@@ -55,11 +55,27 @@
     }
     box.innerHTML = list.map(function(r){
       var cls = r.status === 'Принято' ? 'st-ok' : (r.status === 'Отказ' ? 'st-no' : 'st-wait');
+      var canRevoke = (r.status === 'На рассмотрении');
       return '<div class="req-item">' +
         '<div><b>' + (r.title || 'Без названия') + '</b><span class="req-genre">' + (r.genre || '') + '</span></div>' +
         '<div class="req-status ' + cls + '">' + (r.status || '') + '</div>' +
+        (canRevoke ? '<button class="req-revoke" type="button" data-id="' + r.id + '">Отозвать</button>' : '') +
       '</div>';
     }).join('');
+
+    [].forEach.call(box.querySelectorAll('.req-revoke'), function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-id');
+        if (confirm('Отозвать эту заявку? Она будет удалена.')){
+          db.collection('requests').doc(id).delete()
+            .then(function(){
+              var user = auth.currentUser;
+              if (user) loadRequests(user);
+            })
+            .catch(function(err){ alert('Ошибка: ' + err.message); });
+        }
+      });
+    });
   }
 
   function loadRequests(user){
