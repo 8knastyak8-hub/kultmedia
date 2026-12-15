@@ -144,5 +144,42 @@
     backLink.textContent = '← Все статьи';
   }
 </script>
+  <script>
+(function(){
+  var body = document.body;
+  var art = document.querySelector('.art-body');
+  if (!art) return;
+
+  // Восстанавливаем сохранённые настройки
+  var savedSize = localStorage.getItem('kult-read-size') || 'std';
+  var savedTheme = localStorage.getItem('kult-read-theme') || 'light';
+
+  function applySize(size){
+    art.classList.toggle('text-big', size === 'big');
+    document.querySelectorAll('[data-size]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-size') === size ? 'true' : 'false');
+    });
+    localStorage.setItem('kult-read-size', size);
+  }
+
+  function applyTheme(theme){
+    body.classList.toggle('article-dark', theme === 'dark');
+    document.querySelectorAll('[data-theme]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme') === theme ? 'true' : 'false');
+    });
+    localStorage.setItem('kult-read-theme', theme);
+  }
+
+  document.querySelectorAll('[data-size]').forEach(function(b){
+    b.addEventListener('click', function(){ applySize(b.getAttribute('data-size')); });
+  });
+  document.querySelectorAll('[data-theme]').forEach(function(b){
+    b.addEventListener('click', function(){ applyTheme(b.getAttribute('data-theme')); });
+  });
+
+  applySize(savedSize);
+  applyTheme(savedTheme);
+})();
+</script>
 </body>
 </html>
