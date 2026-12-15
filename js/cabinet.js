@@ -61,11 +61,7 @@
           '<div class="req-title">' + (r.title || 'Без названия') + '</div>' +
           '<div class="req-status ' + cls + '">' + (r.status || '') + '</div>' +
         '</div>' +
-        '<div class="req-meta">' +
-          (r.genre ? '<span class="req-genre">' + r.genre + '</span>' : '') +
-          (r.author ? '<span class="req-author">' + r.author + '</span>' : '') +
-          (canRevoke ? '<button class="req-revoke" type="button" data-id="' + r.id + '">Отозвать</button>' : '') +
-        '</div>' +
+        (canRevoke ? '<div class="req-meta"><button class="req-revoke" type="button" data-id="' + r.id + '">Отозвать</button></div>' : '') +
       '</div>';
     }).join('');
 
