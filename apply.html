@@ -146,7 +146,10 @@
           <option>Проза</option><option>Поэзия</option><option>Эссе</option><option>Экспериментальное</option>
         </select>
       </label>
-      <label class="fld"><span>Файл с текстом</span><input type="file" name="file"></label>
+<label class="fld"><span>Текст произведения (до 15 000 знаков)</span>
+  <textarea name="text" id="ap-text" rows="8" maxlength="15000" required placeholder="Вставьте сюда текст произведения..."></textarea>
+</label>
+<p class="ap-count" id="ap-count">0 / 15 000</p>
 <button class="btn" type="submit" style="margin-top:24px; display:inline-block;">Отправить заявку</button>
     </form>
 
