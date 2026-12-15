@@ -1509,3 +1509,11 @@ body .wrap.wide > p.apply-cta .btn {
   .req-genre { font-size: 13px; }
   .req-author { font-size: 14px; }
 }
+/* Убираем левый отступ у метаданных заявки */
+.req-meta,
+.req-genre,
+.req-city,
+.req-author {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
