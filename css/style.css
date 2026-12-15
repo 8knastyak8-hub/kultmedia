@@ -972,3 +972,27 @@ img:not([src]) {
   .apply-cta{margin-top:24px}
   .apply-cta .btn{width:100%;max-width:320px}
 }
+/* === Кнопка «Отправить заявку» под шагами === */
+.apply-cta {
+  text-align: center !important;
+  margin: 36px auto 0 !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+.apply-cta .btn {
+  display: inline-block !important;
+  font-size: clamp(18px, 3vw, 22px) !important;
+  padding: 12px 36px !important;
+  min-height: 48px !important;
+}
+
+@media (max-width: 600px) {
+  .apply-cta {
+    margin-top: 24px !important;
+  }
+  .apply-cta .btn {
+    width: 100% !important;
+    max-width: 320px !important;
+  }
+}
