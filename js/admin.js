@@ -161,4 +161,11 @@
       if (user) alert('Этот аккаунт не является администратором.');
     }
   });
+  // Страховка: если Firebase молчит, покажем форму входа через 1.5 секунды
+  setTimeout(function(){
+    if (loginForm.hidden && panel.hidden){
+      loginForm.hidden = false;
+      lead.hidden = false;
+    }
+  }, 1500);
 })();
