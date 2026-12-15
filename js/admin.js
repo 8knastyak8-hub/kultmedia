@@ -90,53 +90,6 @@
     });
   }
 
-    [].forEach.call(box.querySelectorAll('.adm-more'), function(btn){
-      btn.addEventListener('click', function(){
-        var row = btn.closest('.adm-row');
-        var textEl = row.querySelector('.adm-text');
-        if (!textEl) return;
-        if (btn.textContent === 'Показать текст'){
-          textEl.textContent = textEl.getAttribute('data-full');
-          textEl.style.maxHeight = 'none';
-          btn.textContent = 'Свернуть';
-        } else {
-          textEl.textContent = textEl.textContent.slice(0, 300) + '…';
-          textEl.style.maxHeight = '120px';
-          btn.textContent = 'Показать текст';
-        }
-      });
-    });
-  }
-
-  [].forEach.call(box.querySelectorAll('.adm-del'), function(btn){
-    btn.addEventListener('click', function(){
-      var id = btn.getAttribute('data-id');
-      if (confirm('Удалить эту заявку?')){
-        db.collection('requests').doc(id).delete()
-          .then(function(){ loadAll(); })
-          .catch(function(err){ alert('Ошибка: ' + err.message); });
-      }
-    });
-  });
-
-  [].forEach.call(box.querySelectorAll('.adm-more'), function(btn){
-    btn.addEventListener('click', function(){
-      var row = btn.closest('.adm-row');
-      var textEl = row.querySelector('.adm-text');
-      if (!textEl) return;
-      if (btn.textContent === 'Показать текст'){
-        textEl.textContent = textEl.getAttribute('data-full');
-        textEl.style.maxHeight = 'none';
-        btn.textContent = 'Свернуть';
-      } else {
-        textEl.textContent = textEl.textContent.slice(0, 300) + '…';
-        textEl.style.maxHeight = '120px';
-        btn.textContent = 'Показать текст';
-      }
-    });
-  });
-}
-
   function renderOrders(list){
     var box = d.getElementById('admin-orders');
     if (!list.length){ box.innerHTML = '<div class="empty"><p>Заказов пока нет.</p></div>'; return; }
