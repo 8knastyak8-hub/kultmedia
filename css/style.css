@@ -1397,3 +1397,20 @@ body .wrap.wide > p.apply-cta .btn {
   .adm-actions .adm-more,
   .adm-actions .adm-del { flex: 1 1 auto; }
 }
+/* Ярче жанр, имя, город в кабинете и админке */
+.req-genre, .adm-meta span {
+  color: var(--ink);
+  opacity: 0.9;
+}
+.req-author, .req-city {
+  color: var(--ink);
+  opacity: 0.85;
+}
+
+/* Ярче текст заявки в админке */
+.adm-text {
+  color: var(--ink);
+  opacity: 0.95;
+  font-size: 16px;
+  line-height: 1.5;
+}
