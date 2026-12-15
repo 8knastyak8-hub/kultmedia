@@ -34,6 +34,7 @@
             return '<option' + (s === r.status ? ' selected' : '') + '>' + s + '</option>';
           }).join('') +
         '</select>' +
+        '<button class="adm-del" type="button" data-id="' + r.id + '">Удалить</button>' +
         '<div class="adm-text">' + (textPreview || '—') + '</div>' +
       '</div>';
     }).join('');
@@ -44,6 +45,17 @@
         db.collection('requests').doc(id).update({ status: sel.value })
           .then(function(){ loadAll(); })
           .catch(function(err){ alert('Ошибка: ' + err.message); });
+      });
+    });
+
+    [].forEach.call(box.querySelectorAll('.adm-del'), function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-id');
+        if (confirm('Удалить эту заявку?')){
+          db.collection('requests').doc(id).delete()
+            .then(function(){ loadAll(); })
+            .catch(function(err){ alert('Ошибка: ' + err.message); });
+        }
       });
     });
   }
