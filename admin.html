@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Админка — «Культ»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Viaoda+Libre&family=Vujahday+Script&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
+</head>
+<body class="inner">
+<nav class="menu" id="menu" aria-label="Основная навигация">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-list">Меню</button>
+  <ul id="menu-list">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="about.html">О нас</a></li>
+    <li><a href="apply.html">Подать заявку</a></li>
+    <li><a href="authors.html">Авторам</a></li>
+    <li><a href="read.html">Читать</a></li>
+    <li><a href="magazine.html">Журнал</a></li>
+    <li><a href="cabinet.html">Личный кабинет</a></li>
+    <li><a href="admin.html" aria-current="page">Админка</a></li>
+  </ul>
+</nav>
+<main>
+  <h1 class="sr">Админка</h1>
+  <section id="admin">
+    <div class="wrap wide">
+      <h2 class="h">Заявки и заказы</h2>
+      <p class="lead3" id="admin-lead">Введите email и пароль администратора.</p>
+
+      <form id="admin-login" class="ordf" style="max-width:360px;margin-top:24px" novalidate>
+        <label class="fld"><span>Email</span><input type="email" id="admin-email" required autocomplete="email"></label>
+        <label class="fld"><span>Пароль</span><input type="password" id="admin-pw" required autocomplete="current-password"></label>
+        <button class="btn" type="submit">Войти</button>
+      </form>
+
+      <div id="admin-panel" hidden>
+        <button class="go" id="admin-out" type="button" style="margin-top:8px">Выйти</button>
+        <h3 class="sub">Заявки</h3>
+        <div id="admin-reqs"></div>
+        <h3 class="sub">Заказы</h3>
+        <div id="admin-orders"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap wide">
+    <div class="footer-content">
+      <div class="f-links">
+        <a href="#">О соблюдении авторских прав</a>
+        <a href="#">Пользовательское соглашение</a>
+        <a href="#">Политика в отношении обработки персональных данных</a>
+        <a href="#">Политика обработки файлов cookie</a>
+      </div>
+      <div class="f-socials-wrap">
+        <div class="f-socials">
+          <a href="#">TikTok</a><a href="#">Pinterest</a><a href="#">Instagram*</a>
+        </div>
+        <p class="f-note">* Принадлежит компании Meta, которая признана экстремистской и запрещена на территории РФ.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
