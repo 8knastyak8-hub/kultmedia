@@ -1,4 +1,4 @@
-const firebaseConfig = {
+window.KULT_FIREBASE_CONFIG = {
   apiKey: "AIzaSyBQR6L2hlk1WlRFvUdhv8iZK3TnpNmvwLQ",
   authDomain: "kult-16cf4.firebaseapp.com",
   projectId: "kult-16cf4",
