@@ -966,3 +966,9 @@ img:not([src]) {
     max-width: 320px;
   }
 }
+.apply-cta{text-align:center;margin:36px auto 0;width:100%}
+.apply-cta .btn{font-size:clamp(18px,3vw,22px);padding:12px 36px;min-height:48px}
+@media (max-width:600px){
+  .apply-cta{margin-top:24px}
+  .apply-cta .btn{width:100%;max-width:320px}
+}
