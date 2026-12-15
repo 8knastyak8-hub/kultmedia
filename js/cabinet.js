@@ -64,6 +64,7 @@
         '<div class="req-meta">' +
           (r.genre ? '<span class="req-genre">' + r.genre + '</span>' : '') +
           (r.author ? '<span class="req-author">' + r.author + '</span>' : '') +
+          (r.city ? '<span class="req-city">' + r.city + '</span>' : '') +
         '</div>' +
         (canRevoke ? '<button class="req-revoke" type="button" data-id="' + r.id + '">Отозвать</button>' : '') +
       '</div>';
