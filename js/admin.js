@@ -12,7 +12,7 @@
   var db = firebase.firestore();
 
   // ВПИШИТЕ СЮДА EMAIL АДМИНА — тот же, что в правилах Firestore
-  var ADMIN_EMAIL = 'ваш-email@example.com';
+  var ADMIN_EMAIL = 'aak0koreva@yandex.ru';
 
   function statusClass(s){
     if (s === 'Принято') return 'st-ok';
