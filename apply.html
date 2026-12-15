@@ -40,7 +40,7 @@
       <li data-n="1">Рассказы (проза малой и средней формы).</li>
       <li data-n="2">Стихи (присылайте несколько, отберём три-четыре штуки).</li>
       <li data-n="3">Эссе (личные истории, размышления о культуре, литературе).</li>
-      <li data-n="4">Экспериментальные форматы (фанфики, комиксы).</li>
+      <li data-n="4">Экспериментальные форматы (комиксы).</li>
     </ul>
     <p class="note" data-ann="bang">Если у вас на руках целый роман, попробуйте прислать самую яркую, завлекающую главу. Но помните: читатель должен понять всё в отрыве от контекста, так что вам может быть сложно конкурировать с малыми форматами.</p>
   </div>
@@ -54,12 +54,13 @@
   </div>
   <div class="wrap wide">
     <div class="flow">
-      <div class="fstep"><span class="fl">Шаг 1</span><p>Написать нам на электронный адрес [тут будет адрес].</p></div>
+      <div class="fstep"><span class="fl">Шаг 1</span><p>Заполните форму, напишите своё имя, email, город, небольшой раздел о себе — буквально на пять предложений.</p></div>
       <div class="arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 13 C18 8, 38 16, 56 12"/><path d="M47 4 L57 12 L47 20"/></svg></div>
-      <div class="fstep"><span class="fl">Шаг 2</span><p>Написать своё имя, email, город, небольшой раздел о себе — буквально на пять предложений.</p></div>
+      <div class="fstep"><span class="fl">Шаг 2</span><p>Прикрепите файл с текстом (Фамилия_Название_Жанр).</p></div>
       <div class="arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 13 C18 8, 38 16, 56 12"/><path d="M47 4 L57 12 L47 20"/></svg></div>
-      <div class="fstep"><span class="fl">Шаг 3</span><p>Прикрепить файл с текстом (Фамилия_Название_Жанр).</p></div>
+      <div class="fstep"><span class="fl">Шаг 3</span><p>Дождитесь оформления заявки в личном кабинете.</p></div>
     </div>
+    <p class="apply-cta"><button class="btn" type="button" id="open-apply">Отправить заявку</button></p>
   </div>
   <div class="wrap">
     <h3 class="sub">Что происходит после отправки</h3>
@@ -117,6 +118,47 @@
     </dl>
   </div>
 </section>
+  <dialog class="sub-dlg ord" id="apply-dlg" aria-labelledby="apply-title">
+  <div class="dlg-in">
+    <button class="dlg-close" type="button" data-close aria-label="Закрыть">×</button>
+    <h2 class="dlg-title" id="apply-title">Заявка в журнал</h2>
+
+    <div id="apply-auth" class="auth-mini">
+      <p class="dlg-text">Чтобы отправить заявку, зарегистрируйтесь или войдите.</p>
+      <div class="tabs" role="tablist" aria-label="Вход и регистрация">
+        <button type="button" role="tab" id="ap-tab-reg" aria-selected="true">Регистрация</button>
+        <button type="button" role="tab" id="ap-tab-login" aria-selected="false">Вход</button>
+      </div>
+      <form id="ap-auth-form" class="ordf" novalidate>
+        <label class="fld" data-only="reg"><span>Имя</span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="fld"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="fld"><span>Пароль</span><input type="password" name="pw" minlength="6" required></label>
+        <button class="btn" type="submit" id="ap-auth-submit">Зарегистрироваться</button>
+      </form>
+    </div>
+
+    <form id="ap-form" class="ordf" hidden novalidate>
+      <label class="fld"><span>Город</span><input type="text" name="city"></label>
+      <label class="fld"><span>О себе (до 5 предложений)</span><textarea name="about" rows="3"></textarea></label>
+      <label class="fld"><span>Название произведения</span><input type="text" name="title" required></label>
+      <label class="fld"><span>Жанр</span>
+        <select name="genre">
+          <option>Проза</option><option>Поэзия</option><option>Эссе</option><option>Экспериментальное</option>
+        </select>
+      </label>
+      <label class="fld"><span>Файл с текстом</span><input type="file" name="file"></label>
+      <button class="btn" type="submit">Отправить заявку</button>
+    </form>
+
+    <div id="ap-ok" hidden>
+      <p class="dlg-text">Заявка отправлена! Статус смотрите в личном кабинете.</p>
+      <div class="dlg-actions">
+        <a class="btn" href="cabinet.html#requests">Перейти в кабинет</a>
+        <button class="btn dlg-skip" type="button" data-close>Закрыть</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 </main>
 
 <div class="stroke" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path pathLength="1" d="M60 20 C 160 10, 220 30, 300 20 S 440 12, 540 22"/></svg></div>
