@@ -35,8 +35,8 @@
         '</div>' +
         '<div class="adm-meta">' +
           (r.genre ? '<span>' + r.genre + '</span>' : '') +
-          (r.author ? '<span>' + r.author + '</span>' : '') +
           (r.city ? '<span>' + r.city + '</span>' : '') +
+          (r.author ? '<span>' + r.author + '</span>' : '') +
           (r.email ? '<span>' + r.email + '</span>' : '') +
         '</div>' +
         '<div class="adm-text" data-full="' + full.replace(/"/g, '&quot;') + '">' + (preview || '—') + '</div>' +
@@ -71,6 +71,24 @@
         }
       });
     });
+
+    [].forEach.call(box.querySelectorAll('.adm-more'), function(btn){
+      btn.addEventListener('click', function(){
+        var row = btn.closest('.adm-row');
+        var textEl = row.querySelector('.adm-text');
+        if (!textEl) return;
+        if (btn.textContent === 'Показать текст'){
+          textEl.textContent = textEl.getAttribute('data-full');
+          textEl.style.maxHeight = 'none';
+          btn.textContent = 'Свернуть';
+        } else {
+          textEl.textContent = textEl.textContent.slice(0, 300) + '…';
+          textEl.style.maxHeight = '120px';
+          btn.textContent = 'Показать текст';
+        }
+      });
+    });
+  }
 
     [].forEach.call(box.querySelectorAll('.adm-more'), function(btn){
       btn.addEventListener('click', function(){
