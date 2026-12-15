@@ -83,7 +83,7 @@
       .where('email', '==', user.email)
       .get()
       .then(function(snap){
-        var list = snap.docs.map(function(d){ return d.data(); });
+  var list = snap.docs.map(function(d){ var data = d.data(); data.id = d.id; return data; });
         list.sort(function(a, b){
           var ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
           var tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
