@@ -1480,27 +1480,39 @@ body .wrap.wide > p.apply-cta .btn {
 
 .req-meta {
   display: flex;
-  align-items: baseline; /* выравниваем по одной линии */
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px 16px;
-  margin-top: 6px;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--ph);
-  text-align: left;
-}
-
-.req-meta > span {
-  display: inline-block;
-  line-height: 1.2;
+  margin-top: 4px;
 }
 
 .req-genre {
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: .08em;
   font-size: 14px;
 }
 
 .req-author {
-  font-size: 15px;
+  font-size: 16px;
+}
+
+/* Кнопка «Отозвать» — в одну линию с жанром и именем */
+.req-revoke {
+  font: inherit;
+  font-size: 14px;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  padding: 2px 10px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.req-revoke:hover {
+  background: var(--accent);
+  color: #fff;
 }
 
 @media (max-width: 600px) {
