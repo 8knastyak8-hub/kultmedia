@@ -123,19 +123,19 @@
     <button class="dlg-close" type="button" data-close aria-label="Закрыть">×</button>
     <h2 class="dlg-title" id="apply-title">Заявка в журнал</h2>
 
-    <div id="apply-auth" class="auth-mini">
-      <p class="dlg-text">Чтобы отправить заявку, зарегистрируйтесь или войдите.</p>
-      <div class="tabs" role="tablist" aria-label="Вход и регистрация">
-        <button type="button" role="tab" id="ap-tab-reg" aria-selected="true">Регистрация</button>
-        <button type="button" role="tab" id="ap-tab-login" aria-selected="false">Вход</button>
-      </div>
-      <form id="ap-auth-form" class="ordf" novalidate>
-        <label class="fld" data-only="reg"><span>Имя</span><input type="text" name="name" autocomplete="name" required></label>
-        <label class="fld"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
-        <label class="fld"><span>Пароль</span><input type="password" name="pw" minlength="6" required></label>
-        <button class="btn" type="submit" id="ap-auth-submit">Зарегистрироваться</button>
-      </form>
-    </div>
+<div id="apply-auth" class="auth-mini">
+  <p class="dlg-text">Чтобы отправить заявку, зарегистрируйтесь или войдите.</p>
+  <div class="tabs" role="tablist" aria-label="Вход и регистрация" style="margin-top:24px; margin-bottom:24px;">
+    <button type="button" role="tab" id="ap-tab-reg" aria-selected="true">Регистрация</button>
+    <button type="button" role="tab" id="ap-tab-login" aria-selected="false">Вход</button>
+  </div>
+  <form id="ap-auth-form" class="ordf" novalidate>
+    <label class="fld" data-only="reg"><span>Имя</span><input type="text" name="name" autocomplete="name" required></label>
+    <label class="fld"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+    <label class="fld"><span>Пароль</span><input type="password" name="pw" minlength="6" required></label>
+    <button class="btn" type="submit" id="ap-auth-submit" style="margin-top:24px;">Зарегистрироваться</button>
+  </form>
+</div>
 
     <form id="ap-form" class="ordf" hidden novalidate>
       <label class="fld"><span>Город</span><input type="text" name="city"></label>
