@@ -933,3 +933,14 @@ img:not([src]) {
     line-height: 1.4 !important;
   }
 }
+/* === Заявки и админка === */
+.apply-cta{text-align:center;margin-top:32px}
+.apply-cta .btn{font-size:clamp(18px,3vw,22px);padding:12px 36px;min-height:48px}
+.auth-mini .tabs{justify-content:center}
+#ap-form select{width:100%;font:inherit;font-size:19px;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:12px 14px}
+.req-item,.adm-row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border:1px solid var(--line);padding:16px 20px;margin-top:12px}
+.req-status,.adm-status{font-family:var(--script);font-size:24px}
+.st-ok{color:#2e7d32}.st-wait{color:#b26a00}.st-no{color:#b3261e}
+.req-genre{font-size:15px;opacity:.7;margin-left:8px}
+.req-date{font-size:14px;opacity:.6}
+.adm-sel{font:inherit;font-size:16px;border:1px solid var(--ink);background:transparent;padding:6px 10px}
