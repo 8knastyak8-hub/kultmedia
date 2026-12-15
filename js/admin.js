@@ -24,6 +24,7 @@
     var box = d.getElementById('admin-reqs');
     if (!list.length){ box.innerHTML = '<div class="empty"><p>Заявок пока нет.</p></div>'; return; }
     box.innerHTML = list.map(function(r, i){
+      var textPreview = (r.text || '').slice(0, 300) + ((r.text || '').length > 300 ? '…' : '');
       return '<div class="adm-row">' +
         '<div><b>' + (r.title || 'Без названия') + '</b> · ' + (r.genre || '') +
         ' · ' + (r.author || '') + ' (' + (r.email || '') + ')</div>' +
@@ -33,6 +34,7 @@
             return '<option' + (s === r.status ? ' selected' : '') + '>' + s + '</option>';
           }).join('') +
         '</select>' +
+        '<div class="adm-text">' + (textPreview || '—') + '</div>' +
       '</div>';
     }).join('');
 
