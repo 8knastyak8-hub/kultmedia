@@ -1,8 +1,3 @@
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyBQR6L2hlk1WlRFvUdhv8iZK3TnpNmvwLQ",
   authDomain: "kult-16cf4.firebaseapp.com",
