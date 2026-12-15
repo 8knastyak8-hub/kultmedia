@@ -148,19 +148,19 @@
 
   outBtn.addEventListener('click', function(){ auth.signOut(); });
 
-  auth.onAuthStateChanged(function(user){
-    if (user && user.email === ADMIN_EMAIL){
-      loginForm.hidden = true;
-      lead.hidden = true;
-      panel.hidden = false;
-      loadAll();
-    } else {
-      loginForm.hidden = false;
-      lead.hidden = false;
-      panel.hidden = true;
-      if (user) alert('Этот аккаунт не является администратором.');
-    }
-  });
+auth.onAuthStateChanged(function(user){
+  if (user && user.email === ADMIN_EMAIL){
+    loginForm.hidden = true;
+    lead.hidden = true;
+    panel.hidden = false;
+    loadAll();
+  } else {
+    loginForm.hidden = false;   // ← форма видна, если не админ
+    lead.hidden = false;
+    panel.hidden = true;
+    if (user) alert('Этот аккаунт не является администратором.');
+  }
+});
   // Страховка: если Firebase молчит, покажем форму входа через 1.5 секунды
   setTimeout(function(){
     if (loginForm.hidden && panel.hidden){
