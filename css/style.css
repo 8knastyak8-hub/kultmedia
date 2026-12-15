@@ -1430,3 +1430,33 @@ body .wrap.wide > p.apply-cta .btn {
   justify-content: flex-start;
   text-align: left;
 }
+/* Ровный ряд кнопок в админке */
+.adm-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 12px !important;
+}
+
+.adm-sel,
+.adm-more,
+.adm-del {
+  height: 44px !important;
+  box-sizing: border-box !important;
+  line-height: 1.2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+}
+
+.adm-sel {
+  padding-right: 32px !important;
+  min-width: 180px;
+}
+
+.adm-del {
+  margin-left: auto !important;
+}
