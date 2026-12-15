@@ -1056,3 +1056,13 @@ body .wrap.wide > p.apply-cta .btn {
 #order .btn {
   margin-top: 24px !important;
 }
+/* Ссылка на админку — менее заметная */
+.f-links a[href="admin.html"] {
+  opacity: 0.45;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.f-links a[href="admin.html"]:hover {
+  opacity: 1;
+}
