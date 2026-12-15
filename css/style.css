@@ -1691,3 +1691,6 @@ body.article-dark .f-note {
 body.article-dark .stroke {
   color: #F3F3F3 !important;
 }
+html:has(body.article-dark) {
+  background: #0B0B0B !important;
+}
