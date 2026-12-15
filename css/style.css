@@ -1066,3 +1066,15 @@ body .wrap.wide > p.apply-cta .btn {
 .f-links a[href="admin.html"]:hover {
   opacity: 1;
 }
+.adm-text {
+  flex: 1 1 100%;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ph);
+  white-space: pre-wrap;
+  max-height: 120px;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  margin-top: 8px;
+}
