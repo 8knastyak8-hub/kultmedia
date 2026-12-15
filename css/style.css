@@ -996,3 +996,10 @@ img:not([src]) {
     max-width: 320px !important;
   }
 }
+body .wrap.wide > .apply-cta {
+  display: block !important;
+  text-align: center !important;
+  margin: 40px auto 0 !important;
+  width: 100% !important;
+  position: static !important;
+}
