@@ -72,20 +72,32 @@ if (apText && apCount) {
     if (!user){ showAuth(); return; }
     var fileInput = formBox.elements['file'];
     var fileName = fileInput && fileInput.files[0] ? fileInput.files[0].name : '';
-    db.collection('requests').add({
-      email: user.email,
-      author: user.displayName || '',
-      city: (formBox.elements['city'] || {}).value || '',
-      about: (formBox.elements['about'] || {}).value || '',
-      title: formBox.elements['title'].value.trim(),
-      genre: formBox.elements['genre'].value,
-      fileName: fileName,
-  status: 'На рассмотрении',
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    })
-    .then(function(){ formBox.reset(); showOk(); })
-    .catch(function(err){ alert('Ошибка: ' + err.message); });
-  });
+formBox.addEventListener('submit', function(e){
+  e.preventDefault();
+  if (!formBox.checkValidity()){ formBox.reportValidity(); return; }
+  var user = auth.currentUser;
+  if (!user){ showAuth(); return; }
+
+  var textVal = (formBox.elements['text'] || {}).value || '';
+  if (textVal.length > 15000){
+    alert('Текст превышает 15 000 знаков. Сократите его.');
+    return;
+  }
+
+  db.collection('requests').add({
+    email: user.email,
+    author: user.displayName || '',
+    city: (formBox.elements['city'] || {}).value || '',
+    about: (formBox.elements['about'] || {}).value || '',
+    title: formBox.elements['title'].value.trim(),
+    genre: formBox.elements['genre'].value,
+    text: textVal,
+    status: 'На рассмотрении',
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  })
+  .then(function(){ formBox.reset(); if (apCount) apCount.textContent = '0 / 15 000'; showOk(); })
+  .catch(function(err){ alert('Ошибка: ' + err.message); });
+});
 
   auth.onAuthStateChanged(function(user){
     if (user){ showForm(); } else { showAuth(); }
