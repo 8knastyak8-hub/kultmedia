@@ -1460,9 +1460,14 @@ body .wrap.wide > p.apply-cta .btn {
 .adm-del {
   margin-left: auto !important;
 }
-/* Выравнивание текста в карточке заявки */
+/* Карточка заявки в кабинете — стабильная вёрстка */
 .req-card {
-  padding: 22px 24px;
+  border: 1px solid var(--line2);
+  padding: 20px 24px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .req-head {
@@ -1470,14 +1475,27 @@ body .wrap.wide > p.apply-cta .btn {
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
 .req-title {
-  margin: 0;
+  font-family: var(--head);
+  font-size: clamp(22px, 2.6vw, 28px);
   line-height: 1.2;
-  text-align: left;
+  color: var(--ink);
 }
 
+.req-status {
+  font-family: var(--script);
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.req-status.st-ok { color: #2e7d32; }
+.req-status.st-wait { color: #b26a00; }
+.req-status.st-no { color: #b3261e; }
+
+/* Строка с жанром и кнопкой «Отозвать» */
 .req-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1498,7 +1516,7 @@ body .wrap.wide > p.apply-cta .btn {
   font-size: 16px;
 }
 
-/* Кнопка «Отозвать» — чёрная, компактная */
+/* Кнопка «Отозвать» — чёрная, компактная, справа */
 .req-revoke {
   font: inherit;
   font-size: 14px;
@@ -1518,6 +1536,7 @@ body .wrap.wide > p.apply-cta .btn {
   color: var(--ink);
   border-bottom-color: var(--ink);
 }
+
 
 @media (max-width: 600px) {
   .req-card { padding: 18px 18px 16px; }
