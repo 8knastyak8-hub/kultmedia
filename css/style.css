@@ -899,6 +899,7 @@ img:not([src]) {
     max-width: 95% !important;
     text-align: center !important;
   }
+    }
 
 /* === Мобильная карусель: резиновая и аккуратная === */
 @media (max-width: 760px) {
