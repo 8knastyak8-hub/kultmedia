@@ -56,17 +56,16 @@
     box.innerHTML = list.map(function(r){
       var cls = r.status === 'Принято' ? 'st-ok' : (r.status === 'Отказ' ? 'st-no' : 'st-wait');
       var canRevoke = (r.status === 'На рассмотрении');
-      return '<div class="req-card">' +
-        '<div class="req-head">' +
-          '<div class="req-title">' + (r.title || 'Без названия') + '</div>' +
-          '<div class="req-status ' + cls + '">' + (r.status || '') + '</div>' +
+      return '<div class="req-card" style="display:flex;flex-direction:column;gap:10px;border:1px solid var(--line2);padding:20px 24px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;">' +
+          '<div class="req-title" style="font-family:var(--head);font-size:clamp(22px,2.6vw,28px);line-height:1.2;">' + (r.title || 'Без названия') + '</div>' +
+          '<div class="req-status ' + cls + '" style="font-family:var(--script);font-size:clamp(22px,2.4vw,28px);line-height:1;white-space:nowrap;">' + (r.status || '') + '</div>' +
         '</div>' +
-        '<div class="req-meta">' +
-          (r.genre ? '<span class="req-genre">' + r.genre + '</span>' : '') +
-          (r.author ? '<span class="req-author">' + r.author + '</span>' : '') +
-          (r.city ? '<span class="req-city">' + r.city + '</span>' : '') +
+        '<div class="req-meta" style="display:flex;align-items:baseline;gap:8px 16px;font-size:15px;color:var(--ph);line-height:1.2;">' +
+          (r.genre ? '<span class="req-genre" style="text-transform:uppercase;letter-spacing:.08em;font-size:14px;">' + r.genre + '</span>' : '') +
+          (r.author ? '<span class="req-author" style="font-size:15px;">' + r.author + '</span>' : '') +
         '</div>' +
-        (canRevoke ? '<button class="req-revoke" type="button" data-id="' + r.id + '">Отозвать</button>' : '') +
+        (canRevoke ? '<button class="req-revoke" type="button" data-id="' + r.id + '" style="align-self:flex-start;font:inherit;font-size:15px;color:var(--accent);background:none;border:1px solid var(--accent);padding:6px 14px;cursor:pointer;">Отозвать</button>' : '') +
       '</div>';
     }).join('');
 
@@ -84,7 +83,6 @@
       });
     });
   }
-
   function loadRequests(user){
     db.collection('requests')
       .where('email', '==', user.email)
