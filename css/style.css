@@ -1574,3 +1574,81 @@ body .wrap.wide > p.apply-cta .btn {
     text-align: center !important;
   }
 }
+/* === Настройки чтения статьи === */
+.read-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  align-items: center;
+  margin: 24px 0 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.read-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.read-label {
+  font-size: 14px;
+  color: var(--ph);
+  letter-spacing: .04em;
+}
+
+.read-btn {
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--line2);
+  border-radius: 0;
+  padding: 6px 14px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.read-btn:hover {
+  border-color: var(--ink);
+}
+.read-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* Крупный текст статьи */
+.art-body.text-big {
+  font-size: clamp(22px, 2.6vw, 26px);
+  line-height: 1.65;
+}
+.art-body.text-big .art-lead {
+  font-size: clamp(24px, 2.8vw, 28px);
+}
+
+/* Тёмная тема для статьи */
+body.article-dark {
+  background: #0B0B0B;
+  color: #F3F3F3;
+}
+body.article-dark .art-title,
+body.article-dark .art-h,
+body.article-dark .art-back,
+body.article-dark .art-fig figcaption,
+body.article-dark .art-source {
+  color: #F3F3F3;
+}
+body.article-dark .art-lead {
+  border-bottom-color: rgba(255,255,255,.3);
+}
+body.article-dark .art-source {
+  border-top-color: rgba(255,255,255,.3);
+  color: rgba(255,255,255,.6);
+}
+body.article-dark .ann-svg path.d,
+body.article-dark .ann-svg .dot {
+  stroke: #F3F3F3;
+  fill: #F3F3F3;
+}
